@@ -6,14 +6,15 @@ solegal-web is a static, multilingual law-firm website. Every route in every loc
 
 There are two deployment targets:
 
-| | Demo (current) | Production (prepared, not integrated) |
+| | Demo (current) | Production (planned) |
 |---|---|---|
-| Hosting | GitHub Pages | Cloudflare Pages |
+| Repo | This repo (public, variants A–E) | Customer's private repo (design D only) |
+| Hosting | GitHub Pages | Cloudflare Workers (static files) |
 | Content | Local typed files in the repo | Sanity CMS |
 | Base path | `/solegal-web/` | `/` |
-| Deploy trigger | Push to `main` → GitHub Actions | Push to `main`, or Sanity publish → webhook → Cloudflare deploy hook |
+| Deploy trigger | Push to `main` → GitHub Actions | Push to `main`, or Sanity publish → webhook → Workers deploy hook |
 
-Production integration is **out of current scope**. The architecture is shaped so that switching to it only means adding a content source implementation and deployment config, with no page rewrites.
+Production integration is planned in steps 09–11 and 14–21 of the [master plan](plans/00-master-plan.md). The architecture is shaped so that switching to it only means adding a content source implementation and deployment config, with no page rewrites.
 
 ## Stack
 
@@ -68,8 +69,8 @@ app/
     seo/meta.ts            # SEO meta tags (canonical, hreflang, OG, JSON-LD)
   styles/app.css           # Tailwind entry + theme tokens
 public/
-  favicon, icons, og-image # placeholder brand assets (replaced in step 11)
-  _redirects  _headers     # Cloudflare Pages (ignored by GitHub Pages)
+  favicon, icons, og-image # placeholder brand assets (replaced in step 20)
+  _redirects  _headers     # Cloudflare (ignored by GitHub Pages)
 e2e/                       # Playwright specs
 ```
 
@@ -129,7 +130,7 @@ Token values (full rationale and contrast checks in [design.md](design.md)):
 | Layout | container 1200px · section padding 96px / 64px mobile · Tailwind default spacing |
 | Shape | radius 0 · no shadows · 1px `line` borders · 56×2px `brand` rule |
 
-Light theme only. Until the customer picks a design (step 11), section components accept a `variant: "a" | "b" | "c"` prop, and variants D and E render their own components; see [design.md](design.md#design-variants-pending-customer-choice).
+Light theme only. The customer picked design D; until step 11 reduces the production code to it, section components accept a `variant: "a" | "b" | "c"` prop, and variants D and E render their own components; see [design.md](design.md#design-variants-pending-customer-choice).
 
 ## Testing strategy
 
@@ -150,8 +151,8 @@ flowchart LR
     C --> D[GitHub Pages]
     L[(Local content<br/>app/content)] -.build time.-> B
   end
-  subgraph Prod["Production target (not integrated)"]
-    P1[Push to main] --> P3[Cloudflare Pages build<br/>BASE_PATH=/]
+  subgraph Prod["Production target (planned)"]
+    P1[Push to main] --> P3[Cloudflare Workers build<br/>BASE_PATH=/]
     S[(Sanity CMS)] -- publish webhook --> H[Cloudflare deploy hook] --> P3
     S -.GROQ at build time.-> P3
     P3 --> P4[Cloudflare CDN]
@@ -183,6 +184,6 @@ All variables are listed in `.env.example`. Secrets never go into the repo.
 
 ## Open questions
 
-- Custom domain for the demo and for production.
+- Custom domain for production: `solegal.lv` (step 14).
 - Sanity localization strategy: document-level (one document per locale) or field-level (localized fields)?
 - Where Sanity Studio lives: a folder in this repo, or a separate repo?

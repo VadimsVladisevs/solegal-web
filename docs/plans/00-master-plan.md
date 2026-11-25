@@ -2,13 +2,13 @@
 
 ## Goal
 
-Build a static, multilingual (`en`, `lv`, `ru`) one-page law-firm website, responsive and mobile-first, that presents the company, its team and its contacts, with a Partners section later. Deploy it as a demo on GitHub Pages, and keep it ready to move to Cloudflare Pages and Sanity CMS.
+Build a static, multilingual (`en`, `lv`, `ru`) one-page law-firm website, responsive and mobile-first, that presents the company, its team and its contacts, with a Partners section later. A demo runs on GitHub Pages. The customer chose design D (2026-11-25), and the goal now is a production site the customer owns: `solegal.lv`, business email, their GitHub, Cloudflare hosting and Sanity CMS.
 
 ## Scope
 
-**In scope (now):** project setup, design system, i18n, content layer with local content, core pages, SEO, CI/CD to GitHub Pages.
+**Done (demo):** project setup, design system, i18n, content layer with local content, core pages, SEO, CI/CD to GitHub Pages.
 
-**Prepared for, but not integrated now:** Cloudflare Pages hosting, Sanity CMS.
+**In scope (now):** domain, DNS, email and GitHub accounts with guides for the customer, final design D, real content, Cloudflare Workers hosting, Sanity CMS, go-live.
 
 **Cross-cutting requirement:** mobile compatibility. Every step that touches UI must work on phones, tablets and desktops; see [design.md](../design.md#mobile--responsive).
 
@@ -31,17 +31,29 @@ Legend: 📝 Draft (needs discussion) · 🔵 Ready · 🟡 In progress · ✅ D
 | 07 | [CI/CD → GitHub Pages](07-ci-cd-github-pages.md) | 🟡 In progress | 01 (pipeline), 05 (live site) | M2 |
 | 12 | [Services section](12-services-section.md) | ✅ Done | 05 | M2 |
 | 13 | [Modern redesign: variants D and E](13-modern-redesign.md) | ✅ Done | 05 | M2 |
-| 11 | [Final design variant](11-final-design-variant.md) | 📝 Draft · blocked on customer | 05 + customer choice | M2 |
-| 08 | [Partners section](08-partners-section.md) | 📝 Draft · backlog | 05 | M3 |
-| 09 | [Cloudflare Pages](09-cloudflare-pages.md) | 📝 Draft · backlog | 07 | M4 |
-| 10 | [Sanity CMS](10-sanity-cms.md) | 📝 Draft · backlog | 03, 09 | M4 |
+| 14 | [Domain](14-domain.md) | 🟡 In progress · with customer | — | M4 |
+| 15 | [Cloudflare account and DNS](15-cloudflare-dns.md) | 🔵 Ready | 14 | M4 |
+| 16 | [Business email](16-business-email.md) | 🔵 Ready · waiting for customer | 15 | M4 |
+| 17 | [GitHub organization and production repo](17-github-organization.md) | 📝 Draft | 16 | M4 |
+| 18 | [Design D: feedback and mockup approval](18-design-d-approval.md) | 📝 Draft · waiting for customer | — | M5 |
+| 11 | [Final design variant: keep only D](11-final-design-variant.md) | 📝 Draft | 05 | M5 |
+| 19 | [Implement the approved design](19-design-d-implementation.md) | 📝 Draft | 11, 18 | M5 |
+| 20 | [Content and legal texts](20-content-legal.md) | 📝 Draft | 18 | M5 |
+| 09 | [Cloudflare hosting](09-cloudflare-pages.md) | 📝 Draft | 11, 15, 17 | M5 |
+| 10 | [Sanity CMS](10-sanity-cms.md) | 📝 Draft | 09, 19 | M6 |
+| 21 | [Testing, go-live and handover](21-testing-go-live.md) | 📝 Draft | 09, 10, 16, 19, 20 | M6 |
+| 08 | [Partners section](08-partners-section.md) | 📝 Draft · backlog (ask in 18) | 05 | M3 |
+
+The account steps (14–17) and the design steps (18, 11, 19) run in parallel. Step 11 is prepared in a separate local folder, so it does not wait for step 17, and this repo keeps all variants as the demo.
 
 ## Milestones
 
 - **M1 — Foundation & design** (01–03): a working project skeleton, an approved design, and i18n + content layer in place.
-- **M2 — Demo site live** (04–07): all core pages in 3 locales, SEO-ready, auto-deployed to GitHub Pages.
+- **M2 — Demo site live** (04–07, 12, 13): all core pages in 3 locales, SEO-ready, auto-deployed to GitHub Pages.
 - **M3 — Partners** (08): Partners section added.
-- **M4 — Production** (09–10): running on Cloudflare Pages with content from Sanity.
+- **M4 — Accounts** (14–17): the customer owns the domain and email; Cloudflare DNS and the GitHub organization exist, run by the developer until the handover in M6.
+- **M5 — Production site** (18, 11, 19, 20, 09): the approved design with real content, hosted on Cloudflare Workers.
+- **M6 — CMS and launch** (10, 21): content in Sanity, site live on `solegal.lv`, handover done.
 
 ## How to use this plan
 

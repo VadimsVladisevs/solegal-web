@@ -1,8 +1,8 @@
 # 10 — Sanity CMS
 
-**Status:** 📝 Draft · backlog
-**Depends on:** 03, 09
-**Milestone:** M4
+**Status:** 📝 Draft
+**Depends on:** 09, 19
+**Milestone:** M6
 
 ## Goal
 
@@ -17,13 +17,14 @@ Content editors manage all site content in Sanity. Publishing content triggers a
 ## Scope
 
 - Sanity project + dataset; Sanity Studio setup
-- Schemas mirroring `SiteSettings`, `TeamMember`, `ContactInfo`, `Partner`, with localization for `en` / `lv` / `ru`
+- Schemas mirroring `SiteSettings`, `Service`, `TeamMember`, `ContactInfo`, `Partner`, with localization for `en` / `lv` / `ru`
 - "UI strings" singleton (localized, one field per `Dictionary` key) served via `getDictionary`, with a build-time check for empty/missing keys (fail the build or fall back to `en`, to be decided)
 - `sanitySource` implementing `ContentSource` (GROQ, build-time fetch)
 - Source selection via `CONTENT_SOURCE` env
 - Migrate the demo content into Sanity
-- Webhook on publish → Cloudflare deploy hook
+- Webhook on publish → Cloudflare Workers deploy hook
 - Images via the Sanity image CDN (or downloaded at build time)
+- Editor guide as a shareable private page, in English
 
 ## Tasks
 
@@ -35,6 +36,7 @@ Content editors manage all site content in Sanity. Publishing content triggers a
 - [ ] Content migration script
 - [ ] Publish webhook → deploy hook
 - [ ] Tests: content source contract tests run against both sources
+- [ ] Editor guide
 - [ ] Update docs
 
 ## Done when
@@ -47,9 +49,14 @@ Content editors manage all site content in Sanity. Publishing content triggers a
 
 - Localization: document-level or field-level?
 - Studio: a folder in this repo, a separate repo, or Sanity-hosted?
-- Who are the editors, and what roles do they need?
+- Free or paid plan: are editors as administrators acceptable?
+- Who are the editors, and what may they edit?
+- Are unpublished drafts hidden on a public dataset? (verify)
 - Image handling: Sanity CDN or local copies?
 
 ## Decisions log
 
-_Empty — fill in during discussion._
+Discussion (2026-11-25):
+
+- Sanity stays. Studio hosting leans to Sanity-hosted; start on the Free plan.
+- Free plan per sanity.io/pricing: 20 seats, only Administrator and Viewer roles, 2 public datasets, 10k documents. The Editor role needs a paid plan (Growth, about $15 per seat per month).

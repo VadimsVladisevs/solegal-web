@@ -13,7 +13,7 @@ Guidance for AI coding agents (Claude Code, Codex, etc.) working in this reposit
 
 The site is **mobile-first and responsive**: it must work on phones, tablets and desktops.
 
-This repository is currently a **demo**. It is deployed to GitHub Pages and keeps its content in the repo. The production project will run on **Cloudflare Pages** with **Sanity CMS**. Those integrations are out of scope for now, but the code must stay ready for them (see [architecture](docs/architecture.md)).
+This repository is the **demo**. It is deployed to GitHub Pages and keeps its content in the repo. The customer chose design D. The production project will live in the customer's private repo and run on **Cloudflare Workers** (static files) with **Sanity CMS** (see [architecture](docs/architecture.md) and the [master plan](docs/plans/00-master-plan.md)).
 
 ## Stack (summary)
 
