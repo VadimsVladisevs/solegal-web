@@ -28,7 +28,9 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - run: npx playwright install --with-deps chromium
+      # No --with-deps: the runner already has Chromium's system libraries, and the
+      # extra fonts come from apt, which fails when the image lacks Ubuntu's sources.
+      - run: npx playwright install chromium
       # Builds the site with the default BASE_PATH (/solegal-web/) and tests it,
       # so the deployed build is the one that was tested.
       - run: npm run test:e2e

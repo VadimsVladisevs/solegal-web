@@ -1,11 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const heroTitleLv =
-  "Skaidras juridiskās konsultācijas uzņēmumiem un privātpersonām";
+const heroTitleLv = "Skaidrība. Godīgums. Atbildība.";
 
 // The last one is the 404 page.
-const pages = ["en/", "lv/b/", "ru/c/", "en/d/", "lv/e/", "ru/missing/"];
+const pages = ["en/", "lv/", "ru/", "ru/missing/"];
 
 for (const path of pages) {
   test(`/${path} has no serious or critical axe violations`, async ({
@@ -32,22 +31,6 @@ test("the skip link is the first tab stop and moves focus to main", async ({
   await expect(page.locator("main")).toBeFocused();
 });
 
-test("the language switcher keeps the design variant", async ({ page }) => {
-  await page.goto("./en/b/");
-  // The desktop header or the footer, whichever is visible first.
-  await page
-    .getByRole("navigation", { name: "Language" })
-    .getByRole("link", { name: "lv" })
-    .filter({ visible: true })
-    .first()
-    .click();
-  await expect(page).toHaveURL(/\/lv\/b\/$/);
-  await expect(page.locator("html")).toHaveAttribute("lang", "lv");
-  // The client-side navigation loaded the page's data (not the 404 page).
-  await expect(page.locator("#team")).toBeVisible();
-  await expect(page.locator("h1")).toHaveText(heroTitleLv);
-});
-
 test("the language switcher shows the page content in the new locale", async ({
   page,
 }) => {
@@ -59,6 +42,7 @@ test("the language switcher shows the page content in the new locale", async ({
     .first()
     .click();
   await expect(page).toHaveURL(/\/lv\/$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "lv");
   // From the page's own loader, not only the :lang layout's dictionary.
   await expect(page.locator("h1")).toHaveText(heroTitleLv);
 });
@@ -98,13 +82,10 @@ test.describe("on mobile", () => {
     }
   });
 
-  test("contact links and the design switcher are at least 44px", async ({
-    page,
-  }) => {
+  test("contact links are at least 44px", async ({ page }) => {
     await page.goto("./en/");
-    const targets = page.locator("#contact a, nav[aria-label='Design'] a");
-    // 2 contact links + 5 design links (A–E).
-    expect(await targets.count()).toBe(7);
+    const targets = page.locator("#contact a");
+    expect(await targets.count()).toBe(2);
     for (const target of await targets.all()) {
       const box = await target.boundingBox();
       const name = (await target.textContent()) ?? "";
@@ -112,44 +93,27 @@ test.describe("on mobile", () => {
       expect(box?.height, name).toBeGreaterThanOrEqual(44);
     }
   });
-
-  test("the menu opens, navigates to a section and closes", async ({
-    page,
-  }) => {
-    // Jump instead of smooth-scrolling, so the final position can be checked.
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("./en/");
-    // The button's label changes from "Menu" to "Close".
-    const button = page.locator("header").getByRole("button");
-    await button.click();
-    await expect(button).toHaveAttribute("aria-expanded", "true");
-
-    await page
-      .getByRole("link", { name: "Contact", exact: true })
-      .filter({ visible: true })
-      .click();
-    await expect(page).toHaveURL(/#contact$/);
-    await expect(button).toHaveAttribute("aria-expanded", "false");
-    // The section heading lands below the sticky header, not under it.
-    const header = await page.locator("header").boundingBox();
-    const heading = page.getByRole("heading", { name: "Get in touch" });
-    await expect(heading).toBeInViewport();
-    expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(
-      header!.y + header!.height,
-    );
-  });
 });
 
-test.describe("on desktop", () => {
-  test.skip(({ isMobile }) => isMobile, "desktop project only");
+test("the menu opens, navigates to a section and closes", async ({ page }) => {
+  // Jump instead of smooth-scrolling, so the final position can be checked.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./en/");
+  const button = page.getByRole("button", { name: "Menu" });
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
 
-  test("the header nav is visible and the menu button is not", async ({
-    page,
-  }) => {
-    await page.goto("./en/");
-    await expect(
-      page.getByRole("navigation", { name: "Main navigation" }).first(),
-    ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
-  });
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Contact" })
+    .click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  // The section heading lands below the fixed header, not under it.
+  const header = await page.locator("header").boundingBox();
+  const heading = page.getByRole("heading", { name: "Get in touch" });
+  await expect(heading).toBeInViewport();
+  expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(
+    header!.y + header!.height,
+  );
 });

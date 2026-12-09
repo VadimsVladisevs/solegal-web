@@ -37,7 +37,7 @@ export function localeFromPath(pathname: string): Locale {
   return isLocale(segment) ? segment : defaultLocale;
 }
 
-/** The same page in another locale: `/en/b` → `/lv/b`. */
+/** The same page in another locale: `/en/` → `/lv/`. */
 export function localizedPath(pathname: string, locale: Locale): string {
   const [, , ...rest] = pathname.split("/");
   return ["", locale, ...rest].join("/");

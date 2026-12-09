@@ -1,4 +1,4 @@
-import { type SeoInput, seoMeta, withNoindex } from "./meta";
+import { type SeoInput, seoMeta } from "./meta";
 
 // Meta descriptors are a loose union; read them as plain records.
 const tags = (input: SeoInput) => seoMeta(input) as Record<string, unknown>[];
@@ -68,15 +68,5 @@ describe("seoMeta", () => {
       url: "https://example.com/solegal-web/lv/",
       telephone: "+37120000000",
     });
-  });
-});
-
-describe("withNoindex", () => {
-  it("keeps the tags and adds a single noindex", () => {
-    const meta = withNoindex(seoMeta({ ...input, indexable: false }));
-    expect(meta).toContainEqual({ title: "Title" });
-    expect(
-      meta.filter((tag) => "name" in tag && tag.name === "robots"),
-    ).toEqual([{ name: "robots", content: "noindex" }]);
   });
 });

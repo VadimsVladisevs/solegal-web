@@ -6,9 +6,9 @@ solegal-web is a static, multilingual law-firm website. Every route in every loc
 
 There are two deployment targets:
 
-| | Demo (current) | Production (planned) |
+| | Demo | Production (planned) |
 |---|---|---|
-| Repo | This repo (public, variants A–E) | Customer's private repo (design D only) |
+| Repo | This repo, branch `main` (public, design D; variants A–E are on `concept`) | Customer's private repo, exported from `main` in step 17 |
 | Hosting | GitHub Pages | Cloudflare Workers (static files) |
 | Content | Local typed files in the repo | Sanity CMS |
 | Base path | `/solegal-web/` | `/` |
@@ -49,10 +49,7 @@ app/
   routes.ts                # route config
   routes/
     _index.tsx             # "/" → browser-language redirect page
-    $lang._index.tsx       # one-page site (hero, about, team, contact), design variant A
-    $lang.b.tsx            # same page, design variant B (until step 11)
-    $lang.c.tsx            # same page, design variant C (until step 11)
-    $lang.d.tsx, $lang.e.tsx  # design variants D and E: own components (until step 11)
+    $lang._index.tsx       # one-page site (hero, about, services, why us, team, contact)
   components/              # layout + UI components
   content/
     types.ts               # content types (mirror future Sanity schemas)
@@ -111,7 +108,7 @@ interface ContentSource {
 
 - The `:lang` layout's `meta` (`app/lib/seo/meta.ts`) sets the title, description, canonical, `hreflang` alternates (all locales + `x-default` → `/en/`), Open Graph and Twitter tags, and JSON-LD `LegalService`. Titles and descriptions come from `SiteSettings` (`metaTitle`, `metaDescription`).
 - Absolute URLs are `SITE_URL` + `BASE_PATH` + path. `SITE_URL` and `SITE_INDEXABLE` are read in `site.ts` by loaders, so only at build time.
-- Pages are `noindex` unless `SITE_INDEXABLE=true`. The design variants, `/` and `404.html` are always `noindex`.
+- Pages are `noindex` unless `SITE_INDEXABLE=true`. `/` and `404.html` are always `noindex`.
 - `sitemap.xml`, `robots.txt` and `manifest.webmanifest` are prerendered resource routes. `robots.txt` never disallows crawling: that would hide `noindex` from crawlers and block link-preview bots.
 
 ## Styling and design tokens
@@ -124,13 +121,13 @@ Token values (full rationale and contrast checks in [design.md](design.md)):
 
 | Group | Tokens |
 |---|---|
-| Colors | `brand` #2D5703 · `brand-strong` #1F3D02 · `brand-soft` #3A6F05 · `tint` #F2F5EC · `surface` #FFFFFF · `surface-alt` #F7F8F4 · `ink` #111111 · `text` #2A2A2A · `muted` #5B5B5B · `line` #D9DCD3 · `on-brand` #FFFFFF · `on-brand-muted` #B9CFA0 · `photo-bg` #E3E8DA · `photo-fg` #C6D1B6 |
-| Font | Montserrat 400/500/600/700, self-hosted via `@fontsource-variable/montserrat` (latin, latin-ext, cyrillic) |
-| Type scale | 12 · 13 · 15 · 16 (body) · 18 · 20 · 26–36 (h2) · 32–52 (h1) |
+| Colors | `brand` #2D5703 · `brand-strong` #1F3D02 · `brand-soft` #3A6F05 · `tint` #F2F5EC · `surface` #FFFFFF · `ink` #111111 · `text` #2A2A2A · `muted` #5B5B5B · `line` #D9DCD3 · `on-brand` #FFFFFF · `on-brand-muted` #B9CFA0 · `photo-bg` #E3E8DA · `photo-fg` #C6D1B6 |
+| Fonts | Montserrat and EB Garamond, self-hosted via `@fontsource-variable/*` (latin, latin-ext, cyrillic) |
+| Type scale | 12 · 13 · 15 · 16 (body) · 18 · 20 · 26–36 · 32–48 (section titles) · 38–76 (tagline) |
 | Layout | container 1200px · section padding 96px / 64px mobile · Tailwind default spacing |
-| Shape | radius 0 · no shadows · 1px `line` borders · 56×2px `brand` rule |
+| Shape | radius 0 · no shadows · 1px borders · 1×40px vertical rule |
 
-Light theme only. The customer picked design D; until step 11 reduces the production code to it, section components accept a `variant: "a" | "b" | "c"` prop, and variants D and E render their own components; see [design.md](design.md#design-variants-pending-customer-choice).
+Light theme only.
 
 ## Testing strategy
 

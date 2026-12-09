@@ -17,7 +17,7 @@ function linkColors(isCurrent: boolean, onBrand: boolean) {
     : "font-medium text-muted hover:text-ink";
 }
 
-/** `EN · LV · RU`: the same page (and design variant) in each locale. */
+/** `EN · LV · RU`: the same page in each locale. */
 export function LanguageSwitcher({
   onBrand = false,
   className = "",

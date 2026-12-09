@@ -36,7 +36,7 @@ Legend: 📝 Draft (needs discussion) · 🔵 Ready · 🟡 In progress · ✅ D
 | 16 | [Business email](16-business-email.md) | 🔵 Ready · waiting for customer | 15 | M4 |
 | 17 | [GitHub organization and production repo](17-github-organization.md) | 📝 Draft | 16 | M4 |
 | 18 | [Design D: feedback and mockup approval](18-design-d-approval.md) | 📝 Draft · waiting for customer | — | M5 |
-| 11 | [Final design variant: keep only D](11-final-design-variant.md) | 📝 Draft | 05 | M5 |
+| 11 | [Final design variant: keep only D](11-final-design-variant.md) | ✅ Done | 05 | M5 |
 | 19 | [Implement the approved design](19-design-d-implementation.md) | 📝 Draft | 11, 18 | M5 |
 | 20 | [Content and legal texts](20-content-legal.md) | 📝 Draft | 18 | M5 |
 | 09 | [Cloudflare hosting](09-cloudflare-pages.md) | 📝 Draft | 11, 15, 17 | M5 |
@@ -44,7 +44,7 @@ Legend: 📝 Draft (needs discussion) · 🔵 Ready · 🟡 In progress · ✅ D
 | 21 | [Testing, go-live and handover](21-testing-go-live.md) | 📝 Draft | 09, 10, 16, 19, 20 | M6 |
 | 08 | [Partners section](08-partners-section.md) | 📝 Draft · backlog (ask in 18) | 05 | M3 |
 
-The account steps (14–17) and the design steps (18, 11, 19) run in parallel. Step 11 is prepared in a separate local folder, so it does not wait for step 17, and this repo keeps all variants as the demo.
+The account steps (14–17) and the design steps (18, 11, 19) run in parallel. Step 11 was merged into `main`, where work and plans continue until step 17. The `concept` branch keeps all variants.
 
 ## Milestones
 

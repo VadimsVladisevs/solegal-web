@@ -19,10 +19,8 @@ import type {
   SiteSettings,
   TeamMember,
 } from "~/content/types";
-import { demoImageUrl } from "~/lib/demo-images";
 import { useT } from "~/lib/i18n/use-t";
-import { Container } from "../container";
-import { PlaceholderPhoto } from "../team-member-card";
+import { Container } from "./container";
 
 const serviceIcons: LucideIcon[] = [
   Building2,
@@ -34,7 +32,7 @@ const serviceIcons: LucideIcon[] = [
 ];
 const whyIcons: LucideIcon[] = [Award, Languages, Receipt, MapPin];
 
-interface PageDProps {
+interface HomePageProps {
   siteSettings: SiteSettings;
   services: Service[];
   team: TeamMember[];
@@ -42,17 +40,16 @@ interface PageDProps {
 }
 
 /**
- * Variant D, after rutan.com: a photo hero with a centered serif tagline,
+ * The one-page site: a photo hero with a centered serif tagline, About,
  * bordered service cards with icons, a green "why us" band, team and contact.
  */
-export function PageD({
+export function HomePage({
   siteSettings,
   services,
   team,
   contactInfo,
-}: PageDProps) {
+}: HomePageProps) {
   const t = useT();
-  const d = t.variantD;
 
   return (
     <>
@@ -61,8 +58,8 @@ export function PageD({
         className="relative grid min-h-[min(100svh,54rem)] place-items-center overflow-hidden bg-brand-strong text-center text-on-brand"
       >
         <img
-          src={demoImageUrl("riga")}
-          alt={t.images.riga}
+          src={siteSettings.heroImage.src}
+          alt={siteSettings.heroImage.alt}
           fetchPriority="high"
           className="absolute inset-0 size-full object-cover motion-safe:animate-slow-zoom"
         />
@@ -72,10 +69,10 @@ export function PageD({
         />
         <Container className="relative flex flex-col items-center gap-6 pt-36 pb-32">
           <h1 className="font-serif text-display font-normal text-balance text-on-brand">
-            {d.heroTitle}
+            {siteSettings.heroTitle}
           </h1>
           <p className="text-small font-medium tracking-wide uppercase">
-            {d.heroPlaces}
+            {siteSettings.heroPlaces}
           </p>
           <div className="mt-6 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
             <a
@@ -88,19 +85,19 @@ export function PageD({
               href="#team"
               className="inline-flex min-h-12 w-full max-w-80 items-center justify-center bg-brand px-7 text-label font-semibold tracking-nav text-on-brand uppercase transition-colors hover:bg-brand-soft sm:w-auto focus-visible:outline-on-brand"
             >
-              {d.heroTeam}
+              {siteSettings.heroTeamCta}
             </a>
             <a
               href="#about"
               className="inline-flex min-h-12 w-full max-w-80 items-center justify-center border border-on-brand-muted px-7 text-label font-semibold tracking-nav text-on-brand uppercase transition-colors hover:bg-on-brand/10 sm:w-auto focus-visible:outline-on-brand"
             >
-              {d.heroMore}
+              {siteSettings.heroMoreCta}
             </a>
           </div>
         </Container>
         <a
           href="#about"
-          aria-label={d.scrollCue}
+          aria-label={t.hero.scrollCue}
           className="absolute bottom-6 left-1/2 flex min-h-11 min-w-11 -translate-x-1/2 flex-col items-center gap-2 focus-visible:outline-on-brand"
         >
           <span
@@ -132,7 +129,7 @@ export function PageD({
 
       <section id="services" className="pb-16 md:pb-24">
         <Container>
-          <Title label={t.services.label} title={t.variants.practiceAreas} />
+          <Title label={t.services.label} title={t.services.title} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, i) => {
               const Icon = serviceIcons[i % serviceIcons.length]!;
@@ -173,9 +170,13 @@ export function PageD({
           className="absolute -top-24 -right-24 size-56 rotate-45 border border-on-brand-muted/40"
         />
         <Container className="relative">
-          <Title label={siteSettings.firmName} title={d.whyTitle} onBrand />
+          <Title
+            label={siteSettings.firmName}
+            title={siteSettings.whyTitle}
+            onBrand
+          />
           <div className="mt-12 grid gap-10 text-center sm:grid-cols-2 lg:grid-cols-4">
-            {d.why.map((item, i) => {
+            {siteSettings.why.map((item, i) => {
               const Icon = whyIcons[i % whyIcons.length]!;
               return (
                 <div
@@ -200,8 +201,8 @@ export function PageD({
 
       <div className="h-56 overflow-hidden md:h-90">
         <img
-          src={demoImageUrl("columns")}
-          alt={t.images.columns}
+          src={siteSettings.bandImage.src}
+          alt={siteSettings.bandImage.alt}
           loading="lazy"
           className="size-full object-cover"
         />
@@ -209,7 +210,7 @@ export function PageD({
 
       <section id="team" className="py-16 md:py-24">
         <Container>
-          <Title label={t.team.label} title={d.teamTitle} />
+          <Title label={t.team.label} title={t.team.title} />
           <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((member) => (
               <article key={member.name} className="text-center">
@@ -254,9 +255,9 @@ export function PageD({
                 {contactInfo.phone}
               </a>
             </ContactCard>
-            <ContactCard icon={MapPin} label={t.variants.office}>
+            <ContactCard icon={MapPin} label={t.contact.office}>
               <p className="text-h3 font-medium text-ink">
-                {t.variants.officeValue}
+                {contactInfo.office}
               </p>
             </ContactCard>
           </div>
@@ -294,6 +295,20 @@ function Title({ label, title, onBrand = false }: TitleProps) {
         className={`mt-2 h-10 w-px ${onBrand ? "bg-on-brand-muted" : "bg-brand"}`}
       />
     </div>
+  );
+}
+
+/** A decorative head-and-shoulders silhouette for members without a photo. */
+function PlaceholderPhoto() {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      className="w-7/10 fill-photo-fg"
+    >
+      <circle cx="50" cy="38" r="18" />
+      <path d="M12 100 C12 72 30 62 50 62 C70 62 88 72 88 100 Z" />
+    </svg>
   );
 }
 
