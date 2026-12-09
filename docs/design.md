@@ -1,6 +1,6 @@
 # Design
 
-Visual identity and look & feel for solegal-web. The customer chose design D (Classic) on 2026-11-25 from five variants; their comments are collected in step [18](plans/18-design-d-approval.md). The variants A–E and their documentation stay on the `main` branch (the demo).
+Visual identity and look & feel for solegal-web. The customer chose design D (Classic) on 2026-11-25 from five variants; their comments are collected in step [18](plans/18-design-d-approval.md). The variants A–E and their documentation stay on the `concept` branch.
 
 ## Direction
 

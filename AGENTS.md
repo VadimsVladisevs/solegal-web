@@ -13,12 +13,12 @@ Guidance for AI coding agents (Claude Code, Codex, etc.) working in this reposit
 
 The site is **mobile-first and responsive**: it must work on phones, tablets and desktops.
 
-The customer chose design D. This repository has two long-lived branches:
+The customer chose design D. Branches in this repository:
 
-- `main` is the **demo** with design variants A–E. Every push deploys it to GitHub Pages.
-- `production` has only design D and the current plans. New work happens here. **Never merge it into `main`**: that would replace the demo.
+- `main` has only design D and the current plans. Every push deploys it to GitHub Pages.
+- `concept` is the archived demo with design variants A–E. It is not deployed. **Never merge it into `main`.**
 
-In step 17 the `production` code moves to the customer's private repo. It will run on **Cloudflare Workers** (static files) with **Sanity CMS** (see [architecture](docs/architecture.md) and the [master plan](docs/plans/00-master-plan.md)).
+In step 17 the `main` code moves to the customer's private repo. It will run on **Cloudflare Workers** (static files) with **Sanity CMS** (see [architecture](docs/architecture.md) and the [master plan](docs/plans/00-master-plan.md)).
 
 ## Stack (summary)
 

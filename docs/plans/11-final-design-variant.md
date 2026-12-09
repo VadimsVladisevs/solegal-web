@@ -10,7 +10,7 @@ On a separate `production` branch, keep only design D (see [design.md](../design
 
 ## Scope
 
-- Work on the branch `production` in this repo; `main` keeps all variants as the demo
+- Work on the branch `production` in this repo, then merge it into `main`; the `concept` branch keeps all variants
 - Design D is rendered at `/{lang}/` for every locale
 - Delete the `/{lang}/b` … `/{lang}/e` routes and their prerender entries
 - Move `variant-d` to the main components; remove variants A, B, C and E, with the fonts, tokens and photos only they use
@@ -53,6 +53,8 @@ Discussion (2026-12-09):
 
 - No separate folder: the work happens in this repo on a new branch, `production`. `main` stays the demo, and `production` is never merged into it. Step 17 exports the branch into the customer's repo with a clean first commit.
 - All docs stay on the branch, including plans and guides. Plans are kept current on `production`; the copies on `main` are no longer updated.
+
+Later the same day, this replaced the two points above about `main`: the old `main` was saved as the branch `concept`, and `production` is merged into `main`. GitHub Pages then serves design D, and the demo's `/{lang}/b` … `/{lang}/e` URLs answer 404.
 
 Implementation (2026-12-09):
 

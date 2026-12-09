@@ -11,10 +11,10 @@ The firm has a GitHub organization, created by the developer, with a private pro
 ## Scope
 
 - A free organization for the firm, created under the developer's login with 2FA and recovery codes
-- A new private repo with one clean first commit: an export of this repo's `production` branch (step 11), without its history
+- A new private repo with one clean first commit: an export of this repo's `main` branch (after step 11), without its history
 - CI checks in the new repo, without the GitHub Pages deploy job
 
-**Out of scope:** hosting (step 09), transferring ownership (step 21). The current repo stays as the A–E demo.
+**Out of scope:** hosting (step 09), transferring ownership (step 21). The current repo keeps the A–E variants on the `concept` branch.
 
 ## Tasks
 

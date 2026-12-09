@@ -44,7 +44,7 @@ Legend: 📝 Draft (needs discussion) · 🔵 Ready · 🟡 In progress · ✅ D
 | 21 | [Testing, go-live and handover](21-testing-go-live.md) | 📝 Draft | 09, 10, 16, 19, 20 | M6 |
 | 08 | [Partners section](08-partners-section.md) | 📝 Draft · backlog (ask in 18) | 05 | M3 |
 
-The account steps (14–17) and the design steps (18, 11, 19) run in parallel. Step 11 was done on the `production` branch of this repo, where work and plans continue until step 17. The `main` branch keeps all variants as the demo.
+The account steps (14–17) and the design steps (18, 11, 19) run in parallel. Step 11 was merged into `main`, where work and plans continue until step 17. The `concept` branch keeps all variants.
 
 ## Milestones
 

@@ -8,7 +8,7 @@ There are two deployment targets:
 
 | | Demo | Production (planned) |
 |---|---|---|
-| Repo | This repo, branch `main` (public, variants A–E) | Customer's private repo (design D only), exported from this repo's `production` branch in step 17 |
+| Repo | This repo, branch `main` (public, design D; variants A–E are on `concept`) | Customer's private repo, exported from `main` in step 17 |
 | Hosting | GitHub Pages | Cloudflare Workers (static files) |
 | Content | Local typed files in the repo | Sanity CMS |
 | Base path | `/solegal-web/` | `/` |
