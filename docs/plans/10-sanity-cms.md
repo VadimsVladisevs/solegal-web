@@ -17,7 +17,7 @@ Content editors manage all site content in Sanity. Publishing content triggers a
 ## Scope
 
 - Sanity project + dataset; Sanity Studio setup
-- Schemas mirroring `SiteSettings`, `Service`, `TeamMember`, `ContactInfo`, `Partner`, with localization for `en` / `lv` / `ru`
+- Schemas mirroring `SiteSettings`, `Service`, `ContactInfo`, `Partner`, with localization for `en` / `lv` / `ru`
 - "UI strings" singleton (localized, one field per `Dictionary` key) served via `getDictionary`, with a build-time check for empty/missing keys (fail the build or fall back to `en`, to be decided)
 - `sanitySource` implementing `ContentSource` (GROQ, build-time fetch)
 - Source selection via `CONTENT_SOURCE` env

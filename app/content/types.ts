@@ -5,6 +5,14 @@ export interface Image {
   alt: string;
 }
 
+/** A photo that fills its box. */
+export interface Photo extends Image {
+  /** CSS `object-position`: the part that stays visible when cropped. */
+  position: string;
+  /** Shown in the footer when the license asks for it. */
+  credit?: { text: string; url: string };
+}
+
 export interface SiteSettings {
   firmName: string;
   heroTitle: string;
@@ -12,18 +20,14 @@ export interface SiteSettings {
   heroPlaces: string;
   /** Button to Contact. */
   heroCta: string;
-  /** Button to Team. */
-  heroTeamCta: string;
-  /** Button to About. */
+  /** Button to Services. */
   heroMoreCta: string;
-  heroImage: Image;
-  aboutLabel: string;
-  aboutTitle: string;
-  aboutBody: string[];
+  /** Options for the customer to compare; one remains after their choice. */
+  heroImages: Photo[];
   whyTitle: string;
   why: Reason[];
-  /** The full-width photo between "why us" and Team. */
-  bandImage: Image;
+  /** Options for the full-width photo between "why us" and Contact. */
+  bandImages: Photo[];
   /** Page title for search results and link previews; defaults to `firmName`. */
   metaTitle?: string;
   metaDescription: string;
@@ -40,18 +44,15 @@ export interface Service {
   description: string;
 }
 
-export interface TeamMember {
+export interface ContactPerson {
   name: string;
-  role: string;
-  bio: string;
-  /** Optional; the UI shows a placeholder without it. */
-  photo?: Image;
-}
-
-export interface ContactInfo {
   email: string;
   /** Display string; the `tel:` link strips the spaces. */
   phone: string;
+}
+
+export interface ContactInfo {
+  people: ContactPerson[];
   office: string;
 }
 
@@ -65,7 +66,6 @@ export interface Partner {
 export interface LocaleContent {
   siteSettings: SiteSettings;
   services: Service[];
-  team: TeamMember[];
   contactInfo: ContactInfo;
   partners: Partner[];
 }

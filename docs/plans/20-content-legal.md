@@ -10,8 +10,8 @@ All demo content is replaced with the customer's real, approved content in `en`,
 
 ## Scope
 
-- A checklist for the customer: texts, team bios, photos with usage rights, logo files, contacts
-- Privacy policy and company details, written or approved by the customer
+- A checklist for the customer: texts, photos with usage rights, logo files, the two contact names with emails and phones per language
+- Privacy policy, cookies text and company details, written or approved by the customer. The pages exist with a placeholder; the real text needs a content type, canonical and hreflang tags, sitemap entries and no `noindex`.
 - Search titles and descriptions per locale
 
 **Out of scope:** legal advice. The customer confirms what Latvian law and, if they are sworn advocates, bar rules on advertising require.

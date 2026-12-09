@@ -2,7 +2,7 @@
 
 ## Goal
 
-Build a static, multilingual (`en`, `lv`, `ru`) one-page law-firm website, responsive and mobile-first, that presents the company, its team and its contacts, with a Partners section later. A demo runs on GitHub Pages. The customer chose design D (2026-11-25), and the goal now is a production site the customer owns: `solegal.lv`, business email, their GitHub, Cloudflare hosting and Sanity CMS.
+Build a static, multilingual (`en`, `lv`, `ru`) one-page law-firm website, responsive and mobile-first, that presents the firm, its practice areas and its contacts, with a Partners section later. A demo runs on GitHub Pages. The customer chose design D (2026-11-25), and the goal now is a production site the customer owns: `solegal.lv`, business email, their GitHub, Cloudflare hosting and Sanity CMS.
 
 ## Scope
 
@@ -35,9 +35,9 @@ Legend: 📝 Draft (needs discussion) · 🔵 Ready · 🟡 In progress · ✅ D
 | 15 | [Cloudflare account and DNS](15-cloudflare-dns.md) | 🔵 Ready | 14 | M4 |
 | 16 | [Business email](16-business-email.md) | 🔵 Ready · waiting for customer | 15 | M4 |
 | 17 | [GitHub organization and production repo](17-github-organization.md) | 📝 Draft | 16 | M4 |
-| 18 | [Design D: feedback and mockup approval](18-design-d-approval.md) | 📝 Draft · waiting for customer | — | M5 |
+| 18 | [Design D: feedback and mockup approval](18-design-d-approval.md) | 🟡 In progress · customer reviews the live demo | — | M5 |
 | 11 | [Final design variant: keep only D](11-final-design-variant.md) | ✅ Done | 05 | M5 |
-| 19 | [Implement the approved design](19-design-d-implementation.md) | 📝 Draft | 11, 18 | M5 |
+| 19 | [Implement the approved design](19-design-d-implementation.md) | 🟡 In progress · photo choice open | 11, 18 | M5 |
 | 20 | [Content and legal texts](20-content-legal.md) | 📝 Draft | 18 | M5 |
 | 09 | [Cloudflare hosting](09-cloudflare-pages.md) | 📝 Draft | 11, 15, 17 | M5 |
 | 10 | [Sanity CMS](10-sanity-cms.md) | 📝 Draft | 09, 19 | M6 |

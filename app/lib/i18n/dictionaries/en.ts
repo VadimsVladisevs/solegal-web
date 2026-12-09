@@ -1,35 +1,31 @@
 // Source of truth for UI strings: `Dictionary` is derived from this file.
 export const en = {
   skipLink: "Skip to content",
-  nav: {
-    label: "Main navigation",
-    about: "About",
-    services: "Services",
-    team: "Team",
-    contact: "Contact",
-    menu: "Menu",
-    close: "Close",
-  },
   hero: {
-    scrollCue: "Scroll to About",
+    scrollCue: "Scroll to Services",
   },
   services: {
     label: "Services",
     title: "Practice areas",
   },
-  team: {
-    label: "Team",
-    title: "Our professionals",
-  },
   contact: {
     label: "Contact",
     title: "Get in touch",
-    email: "Email",
-    phone: "Phone",
     office: "Office",
   },
   footer: {
     rights: "All rights reserved.",
+    photo: "Photo",
+  },
+  legal: {
+    privacy: "Privacy policy",
+    cookies: "Cookies",
+    preparing: "This text is being prepared.",
+  },
+  photoSwitcher: {
+    label: "Photo options",
+    hero: "Riga",
+    band: "Columns",
   },
   notFound: {
     label: "Error 404",

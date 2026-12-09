@@ -15,8 +15,6 @@
   --color-line: #d9dcd3;
   --color-on-brand: #ffffff;
   --color-on-brand-muted: #b9cfa0;
-  --color-photo-bg: #e3e8da;
-  --color-photo-fg: #c6d1b6;
 
   --font-*: initial;
   --font-sans:
@@ -55,6 +53,7 @@
 
   --container-page: 75rem;
   --spacing-header: 5rem;
+  --spacing-photo-switcher: 4.5rem;
 
   --animate-slow-zoom: slow-zoom 24s ease-out both;
   --animate-wheel: wheel 1.8s infinite;

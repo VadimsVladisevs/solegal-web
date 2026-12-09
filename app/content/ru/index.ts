@@ -7,17 +7,31 @@ export const ru: LocaleContent = {
     heroTitle: "Ясность. Честность. Ответственность.",
     heroPlaces: "Рига / Латвия · English / Latviešu / Русский",
     heroCta: "Связаться с нами",
-    heroTeamCta: "Наша команда",
     heroMoreCta: "Подробнее",
-    heroImage: {
-      src: `${import.meta.env.BASE_URL}images/riga.jpg`,
-      alt: "Панорама Риги за Даугавой",
-    },
-    aboutLabel: "О нас",
-    aboutTitle: "Небольшая фирма с глубокой экспертизой",
-    aboutBody: [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
+    heroImages: [
+      {
+        src: `${import.meta.env.BASE_URL}images/riga-a.webp`,
+        alt: "Крыши и башни церквей Старой Риги",
+        position: "20% 40%",
+        credit: {
+          text: "Jorge Franganillo, CC BY 2.0",
+          url: "https://commons.wikimedia.org/wiki/File:Riga_(33844464828).jpg",
+        },
+      },
+      {
+        src: `${import.meta.env.BASE_URL}images/riga-b.webp`,
+        alt: "Старая Рига, вид с Даугавы",
+        position: "84% 50%",
+        credit: {
+          text: "Jorge Franganillo, CC BY 2.0",
+          url: "https://commons.wikimedia.org/wiki/File:Riga_(49883238926).jpg",
+        },
+      },
+      {
+        src: `${import.meta.env.BASE_URL}images/riga-c.webp`,
+        alt: "Старая Рига за Даугавой летом",
+        position: "52% 50%",
+      },
     ],
     whyTitle: "Почему клиенты выбирают нас",
     why: [
@@ -38,13 +52,21 @@ export const ru: LocaleContent = {
         text: "Мы знаем латвийские суды, регистры и учреждения по ежедневной практике.",
       },
     ],
-    bandImage: {
-      src: `${import.meta.env.BASE_URL}images/columns.jpg`,
-      alt: "Белые классические колонны",
-    },
+    bandImages: [
+      {
+        src: `${import.meta.env.BASE_URL}images/columns-a.webp`,
+        alt: "Белая мраморная колоннада",
+        position: "50% 30%",
+      },
+      {
+        src: `${import.meta.env.BASE_URL}images/columns-b.webp`,
+        alt: "Освещённый солнцем портик с каменными колоннами",
+        position: "50% 36%",
+      },
+    ],
     metaTitle: "SO Legal — юридическая фирма",
     metaDescription:
-      "Понятные юридические консультации для бизнеса и частных лиц. Познакомьтесь с командой SO Legal и свяжитесь с нами.",
+      "Понятные юридические консультации для бизнеса и частных лиц. Свяжитесь с SO Legal.",
   },
   services: [
     {
@@ -68,7 +90,7 @@ export const ru: LocaleContent = {
         "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit.",
     },
     {
-      title: "Недвижимость",
+      title: "Миграционное право",
       description:
         "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
     },
@@ -78,26 +100,19 @@ export const ru: LocaleContent = {
         "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur.",
     },
   ],
-  team: [
-    {
-      name: "Анна Берзиня",
-      role: "Управляющий партнёр",
-      bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    },
-    {
-      name: "Янис Озолс",
-      role: "Партнёр",
-      bio: "Sed do eiusmod tempor incididunt ut labore et dolore.",
-    },
-    {
-      name: "Елена Петрова",
-      role: "Юрист",
-      bio: "Ut enim ad minim veniam, quis nostrud exercitation.",
-    },
-  ],
   contactInfo: {
-    email: "info@example.com",
-    phone: "+371 2000 0000",
+    people: [
+      {
+        name: "Имя Фамилия 1",
+        email: "name1@example.com",
+        phone: "+371 2000 0001",
+      },
+      {
+        name: "Имя Фамилия 2",
+        email: "name2@example.com",
+        phone: "+371 2000 0002",
+      },
+    ],
     office: "Рига, Латвия",
   },
   partners: [],

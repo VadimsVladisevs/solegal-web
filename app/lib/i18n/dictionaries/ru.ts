@@ -2,35 +2,31 @@ import type { Dictionary } from "./en";
 
 export const ru: Dictionary = {
   skipLink: "Перейти к содержанию",
-  nav: {
-    label: "Основная навигация",
-    about: "О нас",
-    services: "Услуги",
-    team: "Команда",
-    contact: "Контакты",
-    menu: "Меню",
-    close: "Закрыть",
-  },
   hero: {
-    scrollCue: "Перейти к разделу «О нас»",
+    scrollCue: "Перейти к разделу «Услуги»",
   },
   services: {
     label: "Услуги",
     title: "Направления практики",
   },
-  team: {
-    label: "Команда",
-    title: "Наши специалисты",
-  },
   contact: {
     label: "Контакты",
     title: "Свяжитесь с нами",
-    email: "Эл. почта",
-    phone: "Телефон",
     office: "Офис",
   },
   footer: {
     rights: "Все права защищены.",
+    photo: "Фото",
+  },
+  legal: {
+    privacy: "Политика конфиденциальности",
+    cookies: "Файлы cookie",
+    preparing: "Текст готовится.",
+  },
+  photoSwitcher: {
+    label: "Варианты фотографий",
+    hero: "Рига",
+    band: "Колонны",
   },
   notFound: {
     label: "Ошибка 404",

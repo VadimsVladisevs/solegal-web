@@ -1,7 +1,7 @@
 import { locales } from "~/lib/i18n/config";
 import { localContent, localDictionaries, localSource } from "./local-source";
 
-/** Every leaf path of an object, e.g. `nav.about` or `team.0.name`. */
+/** Every leaf path of an object, e.g. `footer.rights` or `services.0.title`. */
 function paths(value: unknown, prefix = ""): string[] {
   if (value === null || typeof value !== "object") return [prefix];
   return Object.entries(value).flatMap(([key, child]) =>
@@ -54,7 +54,6 @@ describe.each(locales)("locale %s", (locale) => {
     expect(await localSource.getServices(locale)).toBe(
       localContent[locale].services,
     );
-    expect(await localSource.getTeam(locale)).toBe(localContent[locale].team);
     expect(await localSource.getContactInfo(locale)).toBe(
       localContent[locale].contactInfo,
     );

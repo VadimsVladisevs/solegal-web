@@ -16,7 +16,7 @@ function useI18n(): I18n {
   return i18n;
 }
 
-/** UI strings of the current locale: `const t = useT(); t.nav.about`. */
+/** UI strings of the current locale: `const t = useT(); t.footer.rights`. */
 export function useT(): Dictionary {
   return useI18n().dictionary;
 }

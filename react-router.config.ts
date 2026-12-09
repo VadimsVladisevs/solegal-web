@@ -10,7 +10,11 @@ export default {
     "/sitemap.xml",
     "/robots.txt",
     "/manifest.webmanifest",
-    ...locales.map((locale) => `/${locale}/`),
+    ...locales.flatMap((locale) => [
+      `/${locale}/`,
+      `/${locale}/privacy/`,
+      `/${locale}/cookies/`,
+    ]),
   ],
   basename: basePath,
 } satisfies Config;

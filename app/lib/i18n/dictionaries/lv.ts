@@ -2,35 +2,31 @@ import type { Dictionary } from "./en";
 
 export const lv: Dictionary = {
   skipLink: "Pāriet uz saturu",
-  nav: {
-    label: "Galvenā navigācija",
-    about: "Par mums",
-    services: "Pakalpojumi",
-    team: "Komanda",
-    contact: "Kontakti",
-    menu: "Izvēlne",
-    close: "Aizvērt",
-  },
   hero: {
-    scrollCue: "Ritināt uz sadaļu Par mums",
+    scrollCue: "Ritināt uz sadaļu Pakalpojumi",
   },
   services: {
     label: "Pakalpojumi",
     title: "Prakses jomas",
   },
-  team: {
-    label: "Komanda",
-    title: "Mūsu speciālisti",
-  },
   contact: {
     label: "Kontakti",
     title: "Sazinieties ar mums",
-    email: "E-pasts",
-    phone: "Tālrunis",
     office: "Birojs",
   },
   footer: {
     rights: "Visas tiesības aizsargātas.",
+    photo: "Foto",
+  },
+  legal: {
+    privacy: "Privātuma politika",
+    cookies: "Sīkdatnes",
+    preparing: "Teksts tiek gatavots.",
+  },
+  photoSwitcher: {
+    label: "Fotogrāfiju varianti",
+    hero: "Rīga",
+    band: "Kolonnas",
   },
   notFound: {
     label: "Kļūda 404",

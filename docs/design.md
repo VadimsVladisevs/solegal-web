@@ -12,20 +12,22 @@ Visual identity and look & feel for solegal-web. The customer chose design D (Cl
 
 ## Site structure
 
-A **one-page scrolling site** per locale (`en`, `lv`, `ru`). The menu scrolls to anchors. The page is `app/components/home-page.tsx`.
+A **one-page scrolling site** per locale (`en`, `lv`, `ru`). The hero buttons scroll to anchors; there is no menu. The page is `app/components/home-page.tsx`.
 
 | # | Section | Anchor | Content |
 |---|---|---|---|
-| 1 | Header (fixed) | — | over the hero: the logo on a white chevron plate between diagonal `brand` / `brand-strong` bands, a "Menu" button, and the language switcher `EN · LV · RU` (on phones it is only in the menu and footer). White with a `line` border once scrolled. The menu is a full-screen `brand-strong` panel at every width. |
-| 2 | Hero | `#top` | full-height photo with a slow zoom and a dark green overlay; centered serif tagline (H1), a cities/languages line, three buttons (`on-brand-muted` → Contact, `brand` → Team, outline → About) and a scroll cue |
-| 3 | About | `#about` | centered title, centered paragraphs |
-| 4 | Services | `#services` | cards with a `brand` border and a line icon, which turn `brand-strong` on hover |
-| 5 | Why us | — | `brand-strong` band with 4 icon columns and decorative rotated squares, then a full-width photo band |
-| 6 | Team | `#team` | centered cards: photo (4:5) with a 3px `brand` bottom border, serif name, role, short bio |
-| 7 | Contact | `#contact` | `tint` background; three cards: email (`mailto:`), phone (`tel:`), office |
-| 8 | Footer | — | `ink` background: white logo, © year + firm name, language switcher |
+| 1 | Header (fixed) | — | over the hero: the logo on a white chevron plate between diagonal `brand` / `brand-strong` bands of the header height, and the language switcher `EN · LV · RU`. On phones the plate sits on the left. White with a `line` border once scrolled. |
+| 2 | Hero | `#top` | full-height daytime photo with a slow zoom, darkened only behind the text; centered serif tagline (H1) below the skyline, a cities/languages line, two buttons (`on-brand-muted` → Contact, `brand` → Services) and a scroll cue |
+| 3 | Services | `#services` | cards with a `brand` border and a line icon, which turn `brand-strong` on hover |
+| 4 | Why us | — | `brand-strong` band with 4 icon columns and decorative rotated squares, then a full-width photo band |
+| 5 | Contact | `#contact` | `tint` background; a card per person (serif name, `mailto:` and `tel:` links) and the office card |
+| 6 | Footer | — | `ink` background: white logo, links to the legal pages, language switcher, © year + firm name, photo credit when the license needs one |
 
 **Section title:** label, serif H2 and a short vertical rule, all centered.
+
+**Photo switcher (temporary):** a bar at the bottom of the home page (`photo-switcher.tsx`) that switches the hero and band photo options. It goes when the customer has chosen (step 19).
+
+**Legal pages:** `/{lang}/privacy/` and `/{lang}/cookies/`: serif H1 and a "text is being prepared" line until step 20, `noindex`, white header.
 
 **404 page:** one `404.html` for every unknown URL: label "Error 404", serif H1, short text and a "Back to home" button to `/{lang}/`, centered between the normal header (always white, because there is no photo behind it) and footer. Its locale comes from the URL prefix (`/lv/…`, `/ru/…`, otherwise `en`), picked client-side; without JS it is English.
 
@@ -35,12 +37,11 @@ Partners may come later as a new section (step 08).
 
 | Type | Fields |
 |---|---|
-| `SiteSettings` | `firmName`, `heroTitle`, `heroPlaces`, `heroCta`, `heroTeamCta`, `heroMoreCta`, `heroImage`, `aboutLabel`, `aboutTitle`, `aboutBody: string[]`, `whyTitle`, `why: { title, text }[]`, `bandImage`, `metaTitle` (optional; defaults to `firmName`), `metaDescription` |
+| `SiteSettings` | `firmName`, `heroTitle`, `heroPlaces`, `heroCta`, `heroMoreCta`, `heroImages`, `whyTitle`, `why: { title, text }[]`, `bandImages`, `metaTitle` (optional; defaults to `firmName`), `metaDescription` |
 | `Service` | `title`, `description` |
-| `TeamMember` | `name`, `role`, `bio`, `photo` (optional → placeholder) |
-| `ContactInfo` | `email`, `phone` (display string; `tel:` link derived without spaces), `office` |
+| `ContactInfo` | `people: { name, email, phone }[]` (`phone` is a display string; the `tel:` link drops its spaces), `office` |
 
-Images are `{ src, alt }`. Section labels and titles other than About and "why us", and fixed UI text (nav, "Email", "Phone", "Office", copyright), come from the i18n dictionaries. The icons of services and reasons are assigned by position in `home-page.tsx`. Content is still demo text in all three locales (real content: step 20).
+Photos are `{ src, alt, position, credit? }`, where `position` is the CSS `object-position`. `heroImages` and `bandImages` hold the options of the photo switcher and become single photos when it goes. Section labels and titles other than "why us", and fixed UI text ("Office", copyright, legal page names), come from the i18n dictionaries. The icons of services and reasons are assigned by position in `home-page.tsx`. Content is still demo text in all three locales (real content: step 20).
 
 ## Color tokens
 
@@ -48,7 +49,7 @@ Images are `{ src, alt }`. Section labels and titles other than About and "why u
 |---|---|---|
 | `brand` | `#2D5703` | brand green (from `docs/images/main-color.jpg`): buttons, green blocks, rules |
 | `brand-strong` | `#1F3D02` | hover/active on brand; dark green band |
-| `brand-soft` | `#3A6F05` | small labels, role names, focus ring |
+| `brand-soft` | `#3A6F05` | small labels, icons, focus ring |
 | `tint` | `#F2F5EC` | soft green background for sections |
 | `surface` | `#FFFFFF` | page background |
 | `ink` | `#111111` | headings, logo, footer background |
@@ -57,7 +58,6 @@ Images are `{ src, alt }`. Section labels and titles other than About and "why u
 | `line` | `#D9DCD3` | dividers, borders |
 | `on-brand` | `#FFFFFF` | text on `brand` / `brand-strong` |
 | `on-brand-muted` | `#B9CFA0` | labels on green backgrounds |
-| `photo-bg` / `photo-fg` | `#E3E8DA` / `#C6D1B6` | placeholder photo only (decorative, no text) |
 
 ### Contrast (WCAG 2.x)
 
@@ -94,13 +94,13 @@ Do not use `brand-soft` or `muted` text on `brand` backgrounds.
 |---|---|---|---|---|---|
 | Label, hero button | `text-label` | 12px | sans 600 | — | uppercase, tracking 0.2em / 0.14em |
 | Nav, languages | `text-nav` | 13px | sans 500 / 600 | — | uppercase, tracking 0.14em |
-| Small / bio, card title | `text-small` | 15px | sans 400 / 600 | 1.65 | |
-| Body | `text-body` | 16px | sans 400 | 1.65 | |
+| Small text, card title | `text-small` | 15px | sans 400 / 600 | 1.65 | |
+| Body, contact links | `text-body` | 16px | sans 400 / 500 | 1.65 | |
 | Lead | `text-lead` | 18px | sans 400 | 1.65 | |
-| Contact value | `text-h3` | 20px | sans 500 | 1.3 | |
-| Member name | `text-h2` | 26 → 36px | serif 500 | 1.2 | fluid |
+| Office address | `text-h3` | 20px | sans 500 | 1.3 | |
+| Person's name | `text-h2` | 26 → 36px | serif 500 | 1.2 | fluid |
 | Section title, 404 H1 | `text-serif-h2` | 32 → 48px | serif 400 | 1.12 | fluid |
-| Tagline (H1), menu links | `text-display` | 38 → 76px | serif 400 | 1.08 | fluid |
+| Tagline (H1) | `text-display` | 38 → 76px | serif 400 | 1.08 | fluid |
 
 Headings use `text-wrap: balance`.
 
@@ -109,8 +109,8 @@ Headings use `text-wrap: balance`.
 - **Spacing:** Tailwind's default 4px scale.
 - **Container:** max 1200px; side gutter ≥ 16px.
 - **Section padding (vertical):** 96px desktop, 64px at ≤ 720px.
-- **Grid gaps:** 20px (service and contact cards), 40px (team, reasons).
-- **Breakpoints:** `sm` > 560px (services, team and reasons 2 columns), `md` > 720px (section padding, gutter), `lg` > 900px (services, team and contact 3 columns, reasons 4).
+- **Grid gaps:** 20px (service and contact cards), 40px (reasons).
+- **Breakpoints:** `sm` > 560px (services and reasons 2 columns, centered logo plate), `md` > 720px (section padding, gutter), `lg` > 900px (services and contact 3 columns, reasons 4).
 - **Radius:** 0, except the scroll cue. **Shadows:** none.
 - **Rule:** a short vertical divider, 1 × 40px, under section titles.
 - **Focus:** 2px `brand-soft` outline (`on-brand` on dark backgrounds), 3px offset, on every interactive element.
@@ -122,9 +122,9 @@ The site must work on phones, tablets and desktops.
 
 - **Mobile-first.** Base styles target small screens. Wider layouts are added at the breakpoints above.
 - **Minimum width:** 320px. No horizontal scrolling at any width.
-- **Touch targets:** at least 44 × 44px for nav links, the menu button, the language switcher, buttons and `mailto:`/`tel:` links. Padding can supply the size when the visible text is smaller.
+- **Touch targets:** at least 44 × 44px for the language switcher, buttons, footer links and `mailto:`/`tel:` links. Padding can supply the size when the visible text is smaller.
 - **Zoom:** never blocked. The viewport meta stays `width=device-width, initial-scale=1`.
-- **Safe areas:** the fixed header and the menu respect `env(safe-area-inset-*)` on notched phones.
+- **Safe areas:** the fixed header and the footer respect `env(safe-area-inset-*)` on notched phones.
 - **Contact:** email and phone are tap-to-act links (`mailto:`, `tel:`).
 - **Reference viewports:** 360 × 800 (phone), 768 × 1024 (tablet), 1280 × 800 (desktop).
 - **Testing:** Playwright runs on a desktop project and a mobile project (`devices["Pixel 7"]`, Chromium emulation). A manual check on a real phone (iOS Safari and Android Chrome) happens on the deployed site in step 07.
@@ -146,12 +146,13 @@ Source: `docs/images/logo.jpg`. Vector versions, rebuilt from Montserrat glyph o
 
 ## Imagery
 
-- **Team photos:** 4:5 portrait. Neutral or light background, consistent framing (head and shoulders). Should work when converted to grayscale.
-- **Demo team photos:** a placeholder silhouette (`photo-bg` / `photo-fg`).
-- **Hero and band photos:** set in the content layer (`heroImage`, `bandImage`), stored in `public/images/`. No external image hosts. The current ones are neutral demo photos from Wikimedia Commons:
+- **Hero and band photos:** set in the content layer (`heroImages`, `bandImages`), stored in `public/images/` as WebP, 1800px wide. No external image hosts. The options are from Wikimedia Commons:
 
   | File | Source | Author | License |
   |---|---|---|---|
-  | `riga.jpg` (hero) | Riga center 2020-03.jpg | Svetlov Artem | CC0 |
-  | `columns.jpg` (band) | Courtroom columns, U.S. Courthouse, Tallahassee, Florida | Carol M. Highsmith | Public domain |
+  | `riga-a.webp` | Riga (33844464828).jpg | Jorge Franganillo | CC BY 2.0, needs a credit |
+  | `riga-b.webp` | Riga (49883238926).jpg | Jorge Franganillo | CC BY 2.0, needs a credit |
+  | `riga-c.webp` | RigaSkyline.jpg | Ikars | Public domain |
+  | `columns-a.webp` | Columns, Byron R. White U.S. Courthouse, Denver, Colorado LCCN2010719071.tif | Carol M. Highsmith | Public domain |
+  | `columns-b.webp` | Portico northern gallery École Militaire Cour d'Honneur Paris.jpg | Jebulon | CC0 |
 - **Icons:** line icons from `lucide-react`.

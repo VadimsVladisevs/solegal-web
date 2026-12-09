@@ -7,17 +7,31 @@ export const lv: LocaleContent = {
     heroTitle: "Skaidrība. Godīgums. Atbildība.",
     heroPlaces: "Rīga / Latvija · English / Latviešu / Русский",
     heroCta: "Sazināties",
-    heroTeamCta: "Mūsu komanda",
     heroMoreCta: "Uzzināt vairāk",
-    heroImage: {
-      src: `${import.meta.env.BASE_URL}images/riga.jpg`,
-      alt: "Rīgas panorāma pāri Daugavai",
-    },
-    aboutLabel: "Par mums",
-    aboutTitle: "Neliels birojs ar dziļām zināšanām",
-    aboutBody: [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
+    heroImages: [
+      {
+        src: `${import.meta.env.BASE_URL}images/riga-a.webp`,
+        alt: "Vecrīgas jumti un baznīcu torņi",
+        position: "20% 40%",
+        credit: {
+          text: "Jorge Franganillo, CC BY 2.0",
+          url: "https://commons.wikimedia.org/wiki/File:Riga_(33844464828).jpg",
+        },
+      },
+      {
+        src: `${import.meta.env.BASE_URL}images/riga-b.webp`,
+        alt: "Vecrīga, skats no Daugavas",
+        position: "84% 50%",
+        credit: {
+          text: "Jorge Franganillo, CC BY 2.0",
+          url: "https://commons.wikimedia.org/wiki/File:Riga_(49883238926).jpg",
+        },
+      },
+      {
+        src: `${import.meta.env.BASE_URL}images/riga-c.webp`,
+        alt: "Vecrīga pāri Daugavai vasarā",
+        position: "52% 50%",
+      },
     ],
     whyTitle: "Kāpēc klienti izvēlas mūs",
     why: [
@@ -38,13 +52,21 @@ export const lv: LocaleContent = {
         text: "Latvijas tiesas, reģistrus un iestādes pazīstam no ikdienas prakses.",
       },
     ],
-    bandImage: {
-      src: `${import.meta.env.BASE_URL}images/columns.jpg`,
-      alt: "Baltas klasiskas kolonnas",
-    },
+    bandImages: [
+      {
+        src: `${import.meta.env.BASE_URL}images/columns-a.webp`,
+        alt: "Balta marmora kolonāde",
+        position: "50% 30%",
+      },
+      {
+        src: `${import.meta.env.BASE_URL}images/columns-b.webp`,
+        alt: "Saules apspīdēts portiks ar akmens kolonnām",
+        position: "50% 36%",
+      },
+    ],
     metaTitle: "SO Legal — juridiskais birojs",
     metaDescription:
-      "Skaidras juridiskās konsultācijas uzņēmumiem un privātpersonām. Iepazīstieties ar SO Legal komandu un sazinieties ar mums.",
+      "Skaidras juridiskās konsultācijas uzņēmumiem un privātpersonām. Sazinieties ar SO Legal.",
   },
   services: [
     {
@@ -68,7 +90,7 @@ export const lv: LocaleContent = {
         "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit.",
     },
     {
-      title: "Nekustamais īpašums",
+      title: "Migrācijas tiesības",
       description:
         "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
     },
@@ -78,26 +100,19 @@ export const lv: LocaleContent = {
         "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur.",
     },
   ],
-  team: [
-    {
-      name: "Anna Bērziņa",
-      role: "Vadošā partnere",
-      bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    },
-    {
-      name: "Jānis Ozols",
-      role: "Partneris",
-      bio: "Sed do eiusmod tempor incididunt ut labore et dolore.",
-    },
-    {
-      name: "Jeļena Petrova",
-      role: "Juriste",
-      bio: "Ut enim ad minim veniam, quis nostrud exercitation.",
-    },
-  ],
   contactInfo: {
-    email: "info@example.com",
-    phone: "+371 2000 0000",
+    people: [
+      {
+        name: "Vārds Uzvārds 1",
+        email: "name1@example.com",
+        phone: "+371 2000 0001",
+      },
+      {
+        name: "Vārds Uzvārds 2",
+        email: "name2@example.com",
+        phone: "+371 2000 0002",
+      },
+    ],
     office: "Rīga, Latvija",
   },
   partners: [],

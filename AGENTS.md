@@ -6,9 +6,9 @@ Guidance for AI coding agents (Claude Code, Codex, etc.) working in this reposit
 
 **solegal-web** is a static, multilingual, one-page website for a law firm. It presents:
 
-- company information (About)
-- the team
-- contacts (email, phone)
+- the practice areas
+- contacts (two people with email and phone, the office)
+- privacy policy and cookies pages
 - a **Partners** section (planned for later)
 
 The site is **mobile-first and responsive**: it must work on phones, tablets and desktops.

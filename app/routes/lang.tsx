@@ -1,6 +1,8 @@
-import { Outlet, data } from "react-router";
+import { useState } from "react";
+import { Outlet, data, useHref, useMatch } from "react-router";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
+import type { PickedPhotos } from "~/components/photo-switcher";
 import { SkipLink } from "~/components/skip-link";
 import { content } from "~/lib/content";
 import { isLocale } from "~/lib/i18n/config";
@@ -17,16 +19,25 @@ export async function loader({ params }: Route.LoaderArgs) {
     content.getSiteSettings(locale),
     content.getContactInfo(locale),
   ]);
+  // The firm has no shared address yet (step 16), so search engines get the
+  // first person's.
+  const [person] = contactInfo.people;
   // Read at build time (prerender); the env never reaches the browser.
   const seo = {
     siteUrl,
     indexable,
     title: siteSettings.metaTitle || siteSettings.firmName,
     description: siteSettings.metaDescription,
-    email: contactInfo.email,
-    phone: contactInfo.phone,
+    email: person!.email,
+    phone: person!.phone,
   };
-  return { locale, dictionary, firmName: siteSettings.firmName, seo };
+  return {
+    locale,
+    dictionary,
+    firmName: siteSettings.firmName,
+    heroCredits: siteSettings.heroImages.map((image) => image.credit),
+    seo,
+  };
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -41,14 +52,19 @@ export function meta({ loaderData }: Route.MetaArgs) {
 }
 
 export default function LangLayout({ loaderData }: Route.ComponentProps) {
+  const { locale, firmName, heroCredits } = loaderData;
+  const homeHref = useHref(`/${locale}/`);
+  const isHome = useMatch("/:lang") !== null;
+  // Kept here so the choice survives a language change or a legal page.
+  const [picked, setPicked] = useState<PickedPhotos>({ hero: 0, band: 0 });
   return (
     <I18nContext value={loaderData}>
       <SkipLink />
-      <Header firmName={loaderData.firmName} />
+      <Header firmName={firmName} homeHref={isHome ? undefined : homeHref} />
       <main id="main" tabIndex={-1} className="focus:outline-none">
-        <Outlet />
+        <Outlet context={[picked, setPicked]} />
       </main>
-      <Footer firmName={loaderData.firmName} />
+      <Footer firmName={firmName} photoCredit={heroCredits[picked.hero]} />
     </I18nContext>
   );
 }

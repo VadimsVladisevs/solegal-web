@@ -7,17 +7,31 @@ export const en: LocaleContent = {
     heroTitle: "Clarity. Integrity. Commitment.",
     heroPlaces: "Riga / Latvia · English / Latviešu / Русский",
     heroCta: "Contact us",
-    heroTeamCta: "Our team",
     heroMoreCta: "Learn more",
-    heroImage: {
-      src: `${import.meta.env.BASE_URL}images/riga.jpg`,
-      alt: "Riga skyline across the Daugava",
-    },
-    aboutLabel: "About",
-    aboutTitle: "A small firm with deep expertise",
-    aboutBody: [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
+    heroImages: [
+      {
+        src: `${import.meta.env.BASE_URL}images/riga-a.webp`,
+        alt: "Old Town roofs and church towers in Riga",
+        position: "20% 40%",
+        credit: {
+          text: "Jorge Franganillo, CC BY 2.0",
+          url: "https://commons.wikimedia.org/wiki/File:Riga_(33844464828).jpg",
+        },
+      },
+      {
+        src: `${import.meta.env.BASE_URL}images/riga-b.webp`,
+        alt: "Riga Old Town seen from the Daugava",
+        position: "84% 50%",
+        credit: {
+          text: "Jorge Franganillo, CC BY 2.0",
+          url: "https://commons.wikimedia.org/wiki/File:Riga_(49883238926).jpg",
+        },
+      },
+      {
+        src: `${import.meta.env.BASE_URL}images/riga-c.webp`,
+        alt: "Riga Old Town across the Daugava in summer",
+        position: "52% 50%",
+      },
     ],
     whyTitle: "Why clients choose us",
     why: [
@@ -38,13 +52,21 @@ export const en: LocaleContent = {
         text: "We know the Latvian courts, registers and authorities from daily practice.",
       },
     ],
-    bandImage: {
-      src: `${import.meta.env.BASE_URL}images/columns.jpg`,
-      alt: "White classical columns",
-    },
+    bandImages: [
+      {
+        src: `${import.meta.env.BASE_URL}images/columns-a.webp`,
+        alt: "White marble colonnade",
+        position: "50% 30%",
+      },
+      {
+        src: `${import.meta.env.BASE_URL}images/columns-b.webp`,
+        alt: "Sunlit portico with stone columns",
+        position: "50% 36%",
+      },
+    ],
     metaTitle: "SO Legal — law firm",
     metaDescription:
-      "Clear legal advice for business and private clients. Meet the SO Legal team and get in touch.",
+      "Clear legal advice for business and private clients. Get in touch with SO Legal.",
   },
   services: [
     {
@@ -68,7 +90,7 @@ export const en: LocaleContent = {
         "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit.",
     },
     {
-      title: "Real estate",
+      title: "Immigration law",
       description:
         "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
     },
@@ -78,26 +100,19 @@ export const en: LocaleContent = {
         "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur.",
     },
   ],
-  team: [
-    {
-      name: "Anna Bērziņa",
-      role: "Managing partner",
-      bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    },
-    {
-      name: "Jānis Ozols",
-      role: "Partner",
-      bio: "Sed do eiusmod tempor incididunt ut labore et dolore.",
-    },
-    {
-      name: "Elena Petrova",
-      role: "Associate",
-      bio: "Ut enim ad minim veniam, quis nostrud exercitation.",
-    },
-  ],
   contactInfo: {
-    email: "info@example.com",
-    phone: "+371 2000 0000",
+    people: [
+      {
+        name: "Name Surname 1",
+        email: "name1@example.com",
+        phone: "+371 2000 0001",
+      },
+      {
+        name: "Name Surname 2",
+        email: "name2@example.com",
+        phone: "+371 2000 0002",
+      },
+    ],
     office: "Riga, Latvia",
   },
   partners: [],

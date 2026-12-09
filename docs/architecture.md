@@ -49,7 +49,8 @@ app/
   routes.ts                # route config
   routes/
     _index.tsx             # "/" → browser-language redirect page
-    $lang._index.tsx       # one-page site (hero, about, services, why us, team, contact)
+    $lang._index.tsx       # one-page site (hero, services, why us, contact)
+    privacy.tsx cookies.tsx # legal pages
   components/              # layout + UI components
   content/
     types.ts               # content types (mirror future Sanity schemas)
@@ -76,9 +77,9 @@ Route file names are illustrative. Routes are configured explicitly in `app/rout
 ## Routing and i18n
 
 - Locales: `en` (default), `lv`, `ru`.
-- Every page lives under a `:lang` segment: `/en/about`, `/lv/about`, `/ru/about`.
+- Every page lives under a `:lang` segment: `/en/`, `/en/privacy/`, `/lv/privacy/`.
 - `/` is a prerendered redirect page (same on GitHub Pages and Cloudflare, `noindex`): JS reads `navigator.languages` and goes to `/lv/`, `/ru/` or `/en/`; a meta-refresh to `/en/` covers no-JS visitors and crawlers.
-- Slugs are shared English in every locale (`/lv/partners`); section anchors are locale-independent (`#about`, `#team`, `#contact`).
+- Slugs are shared English in every locale (`/lv/partners`); section anchors are locale-independent (`#services`, `#contact`).
 - An unknown `:lang` returns a 404.
 - `<html lang>` is set from the route locale.
 - UI strings (navigation, buttons, labels) live in typed dictionaries, loaded through the content layer (`getDictionary`) by the `:lang` layout loader; `useT()` reads them from loader data. A test checks that every locale has every key.
@@ -92,7 +93,7 @@ Routes and components never import content files directly. They call a content s
 interface ContentSource {
   getDictionary(locale: Locale): Promise<Dictionary>; // UI strings
   getSiteSettings(locale: Locale): Promise<SiteSettings>;
-  getTeam(locale: Locale): Promise<TeamMember[]>;
+  getServices(locale: Locale): Promise<Service[]>;
   getContactInfo(locale: Locale): Promise<ContactInfo>;
   getPartners(locale: Locale): Promise<Partner[]>; // step 08
 }
@@ -102,11 +103,11 @@ interface ContentSource {
 - **Later:** `sanitySource` implements the same interface with GROQ queries. Because of `prerender`, loaders run **at build time**, so Sanity is queried only during the build and the deployed site stays fully static.
 - The active source is selected in `app/lib/content/index.ts`, later via an env variable.
 - UI dictionaries go through the same layer, so editors can manage UI strings in Sanity later (step 10).
-- Content types (`SiteSettings`, `TeamMember`, `ContactInfo`, `Partner`) are designed to map 1:1 to future Sanity document schemas. Their fields are listed in [design.md](design.md#content-fields-for-the-content-layer-and-the-future-sanity-schemas).
+- Content types (`SiteSettings`, `Service`, `ContactInfo`, `Partner`) are designed to map 1:1 to future Sanity document schemas. Their fields are listed in [design.md](design.md#content-fields-for-the-content-layer-and-the-future-sanity-schemas).
 
 ## SEO and metadata
 
-- The `:lang` layout's `meta` (`app/lib/seo/meta.ts`) sets the title, description, canonical, `hreflang` alternates (all locales + `x-default` → `/en/`), Open Graph and Twitter tags, and JSON-LD `LegalService`. Titles and descriptions come from `SiteSettings` (`metaTitle`, `metaDescription`).
+- The `:lang` layout's `meta` (`app/lib/seo/meta.ts`) sets the title, description, canonical, `hreflang` alternates (all locales + `x-default` → `/en/`), Open Graph and Twitter tags, and JSON-LD `LegalService`. Titles and descriptions come from `SiteSettings` (`metaTitle`, `metaDescription`). The legal pages set only their own title and `noindex` until step 20.
 - Absolute URLs are `SITE_URL` + `BASE_PATH` + path. `SITE_URL` and `SITE_INDEXABLE` are read in `site.ts` by loaders, so only at build time.
 - Pages are `noindex` unless `SITE_INDEXABLE=true`. `/` and `404.html` are always `noindex`.
 - `sitemap.xml`, `robots.txt` and `manifest.webmanifest` are prerendered resource routes. `robots.txt` never disallows crawling: that would hide `noindex` from crawlers and block link-preview bots.
@@ -121,7 +122,7 @@ Token values (full rationale and contrast checks in [design.md](design.md)):
 
 | Group | Tokens |
 |---|---|
-| Colors | `brand` #2D5703 · `brand-strong` #1F3D02 · `brand-soft` #3A6F05 · `tint` #F2F5EC · `surface` #FFFFFF · `ink` #111111 · `text` #2A2A2A · `muted` #5B5B5B · `line` #D9DCD3 · `on-brand` #FFFFFF · `on-brand-muted` #B9CFA0 · `photo-bg` #E3E8DA · `photo-fg` #C6D1B6 |
+| Colors | `brand` #2D5703 · `brand-strong` #1F3D02 · `brand-soft` #3A6F05 · `tint` #F2F5EC · `surface` #FFFFFF · `ink` #111111 · `text` #2A2A2A · `muted` #5B5B5B · `line` #D9DCD3 · `on-brand` #FFFFFF · `on-brand-muted` #B9CFA0 |
 | Fonts | Montserrat and EB Garamond, self-hosted via `@fontsource-variable/*` (latin, latin-ext, cyrillic) |
 | Type scale | 12 · 13 · 15 · 16 (body) · 18 · 20 · 26–36 · 32–48 (section titles) · 38–76 (tagline) |
 | Layout | container 1200px · section padding 96px / 64px mobile · Tailwind default spacing |

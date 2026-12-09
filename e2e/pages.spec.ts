@@ -5,20 +5,32 @@ const locales = ["en", "lv", "ru"];
 for (const locale of locales) {
   test(`/${locale}/ shows every section`, async ({ page }) => {
     await page.goto(`./${locale}/`);
-    for (const id of ["top", "about", "services", "team", "contact"]) {
+    for (const id of ["top", "services", "contact"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
     await expect(page.locator("#services article")).toHaveCount(6);
-    await expect(page.locator("#team article")).toHaveCount(3);
-    await expect(page.locator("#contact a[href^='mailto:']")).toHaveAttribute(
-      "href",
-      "mailto:info@example.com",
-    );
-    await expect(page.locator("#contact a[href^='tel:']")).toHaveAttribute(
-      "href",
-      "tel:+37120000000",
-    );
+    await expect(page.locator("#contact a[href^='mailto:']")).toHaveCount(2);
+    await expect(page.locator("#contact a[href^='tel:']")).toHaveCount(2);
   });
+
+  for (const path of ["privacy", "cookies"]) {
+    test(`/${locale}/${path}/ is a prerendered page, kept out of search`, async ({
+      page,
+    }) => {
+      const response = await page.goto(`./${locale}/${path}/`);
+      expect(response?.ok()).toBe(true);
+      expect(await response?.text()).toContain(`<html lang="${locale}">`);
+      const title = await page.locator("h1").textContent();
+      await expect(page).toHaveTitle(`${title} · SO Legal`);
+      await expect(page.locator("head meta[name='robots']")).toHaveAttribute(
+        "content",
+        "noindex",
+      );
+      await expect(page.locator("head link[rel='canonical']")).toHaveCount(0);
+      await page.locator("header a[href$='#top']").click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/#top$`));
+    });
+  }
 }
 
 // The page's own 404 response is logged as a console error; ignore only that.

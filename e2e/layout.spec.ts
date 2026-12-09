@@ -4,7 +4,14 @@ import { expect, test } from "@playwright/test";
 const heroTitleLv = "Skaidrība. Godīgums. Atbildība.";
 
 // The last one is the 404 page.
-const pages = ["en/", "lv/", "ru/", "ru/missing/"];
+const pages = [
+  "en/",
+  "lv/",
+  "ru/",
+  "lv/privacy/",
+  "ru/cookies/",
+  "ru/missing/",
+];
 
 for (const path of pages) {
   test(`/${path} has no serious or critical axe violations`, async ({
@@ -64,16 +71,11 @@ test.describe("at 320px", () => {
 test.describe("on mobile", () => {
   test.skip(({ isMobile }) => !isMobile, "mobile project only");
 
-  test("touch targets in the header and menu are at least 44px", async ({
-    page,
-  }) => {
+  test("touch targets outside Contact are at least 44px", async ({ page }) => {
     await page.goto("./en/");
-    await page.getByRole("button", { name: "Menu" }).click();
-    const targets = page
-      .locator("header")
-      .locator("a, button")
-      .filter({ visible: true });
-    expect(await targets.count()).toBeGreaterThan(0);
+    const targets = page.locator("header a, aside button, footer a");
+    // Logo + 3 languages, 5 photo options, 2 legal pages + 3 languages + credit.
+    expect(await targets.count()).toBe(15);
     for (const target of await targets.all()) {
       const box = await target.boundingBox();
       const name = (await target.textContent()) ?? "";
@@ -85,7 +87,7 @@ test.describe("on mobile", () => {
   test("contact links are at least 44px", async ({ page }) => {
     await page.goto("./en/");
     const targets = page.locator("#contact a");
-    expect(await targets.count()).toBe(2);
+    expect(await targets.count()).toBe(4);
     for (const target of await targets.all()) {
       const box = await target.boundingBox();
       const name = (await target.textContent()) ?? "";
@@ -95,20 +97,12 @@ test.describe("on mobile", () => {
   });
 });
 
-test("the menu opens, navigates to a section and closes", async ({ page }) => {
+test("the hero button lands on Contact, below the header", async ({ page }) => {
   // Jump instead of smooth-scrolling, so the final position can be checked.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./en/");
-  const button = page.getByRole("button", { name: "Menu" });
-  await button.click();
-  await expect(button).toHaveAttribute("aria-expanded", "true");
-
-  await page
-    .getByRole("navigation", { name: "Main navigation" })
-    .getByRole("link", { name: "Contact" })
-    .click();
+  await page.getByRole("link", { name: "Contact us" }).click();
   await expect(page).toHaveURL(/#contact$/);
-  await expect(button).toHaveAttribute("aria-expanded", "false");
   // The section heading lands below the fixed header, not under it.
   const header = await page.locator("header").boundingBox();
   const heading = page.getByRole("heading", { name: "Get in touch" });
@@ -116,4 +110,23 @@ test("the menu opens, navigates to a section and closes", async ({ page }) => {
   expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(
     header!.y + header!.height,
   );
+});
+
+test("the photo choice survives a language change and a legal page", async ({
+  page,
+}) => {
+  await page.goto("./en/");
+  await page
+    .getByRole("group", { name: "Riga" })
+    .getByRole("button", { name: "B" })
+    .click();
+  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-b/);
+  await page.locator("header").getByRole("link", { name: "lv" }).click();
+  await expect(page.locator("h1")).toHaveText(heroTitleLv);
+  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-b/);
+
+  await page.getByRole("link", { name: "Privātuma politika" }).click();
+  await expect(page.locator("h1")).toHaveText("Privātuma politika");
+  await page.goBack();
+  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-b/);
 });
