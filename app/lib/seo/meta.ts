@@ -24,15 +24,6 @@ export function localeUrl(siteUrl: string, basePath: string, locale: Locale) {
   return absoluteUrl(siteUrl, basePath, `${locale}/`);
 }
 
-/** A parent route's meta tags with `noindex` added. */
-export function withNoindex(meta: MetaDescriptor[]): MetaDescriptor[] {
-  const robots = { name: "robots", content: "noindex" };
-  return [
-    ...meta.filter((tag) => !("name" in tag && tag.name === "robots")),
-    robots,
-  ];
-}
-
 export interface SeoInput {
   siteUrl: string;
   basePath: string;

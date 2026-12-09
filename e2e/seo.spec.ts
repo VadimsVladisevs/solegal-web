@@ -55,14 +55,6 @@ for (const locale of locales) {
   });
 }
 
-test("design variants are noindex with the locale home as canonical", async ({
-  page,
-}) => {
-  await page.goto("./lv/b/");
-  expect(await attr(page, "meta[name='robots']", "content")).toBe("noindex");
-  expect(await attr(page, "link[rel='canonical']", "href")).toBe(homeUrl("lv"));
-});
-
 test("sitemap.xml lists the home page of every locale", async ({ request }) => {
   const response = await request.get("./sitemap.xml");
   expect(response.ok()).toBe(true);

@@ -1,5 +1,4 @@
 import { Outlet, data } from "react-router";
-import { DesignSwitcher } from "~/components/design-switcher";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
 import { SkipLink } from "~/components/skip-link";
@@ -7,7 +6,6 @@ import { content } from "~/lib/content";
 import { isLocale } from "~/lib/i18n/config";
 import { I18nContext } from "~/lib/i18n/use-t";
 import { seoMeta } from "~/lib/seo/meta";
-import { useVariant } from "~/lib/variant";
 import { indexable, siteUrl } from "../../site";
 import type { Route } from "./+types/lang";
 
@@ -24,7 +22,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     siteUrl,
     indexable,
     title: siteSettings.metaTitle || siteSettings.firmName,
-    description: siteSettings.metaDescription || siteSettings.heroLead,
+    description: siteSettings.metaDescription,
     email: contactInfo.email,
     phone: contactInfo.phone,
   };
@@ -43,16 +41,14 @@ export function meta({ loaderData }: Route.MetaArgs) {
 }
 
 export default function LangLayout({ loaderData }: Route.ComponentProps) {
-  const variant = useVariant();
   return (
     <I18nContext value={loaderData}>
       <SkipLink />
-      <Header variant={variant} firmName={loaderData.firmName} />
+      <Header firmName={loaderData.firmName} />
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Outlet />
       </main>
-      <Footer variant={variant} firmName={loaderData.firmName} />
-      <DesignSwitcher />
+      <Footer firmName={loaderData.firmName} />
     </I18nContext>
   );
 }

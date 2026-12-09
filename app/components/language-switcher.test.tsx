@@ -8,18 +8,18 @@ function links() {
 }
 
 describe("LanguageSwitcher", () => {
-  it("links to the same page in each locale, keeping the variant", () => {
-    renderAt("/lv/b/", <LanguageSwitcher />);
+  it("links to the same page in each locale", () => {
+    renderAt("/lv/page/", <LanguageSwitcher />);
     expect(links().map((link) => link.getAttribute("href"))).toEqual([
-      "/en/b/",
-      "/lv/b/",
-      "/ru/b/",
+      "/en/page/",
+      "/lv/page/",
+      "/ru/page/",
     ]);
   });
 
   it("uses the trailing-slash form", () => {
-    renderAt("/lv/c", <LanguageSwitcher />);
-    expect(links()[2]).toHaveAttribute("href", "/ru/c/");
+    renderAt("/lv", <LanguageSwitcher />);
+    expect(links()[2]).toHaveAttribute("href", "/ru/");
   });
 
   it("marks the current locale and labels each link with its language", () => {

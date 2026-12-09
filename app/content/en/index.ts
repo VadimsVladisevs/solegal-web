@@ -4,17 +4,44 @@ import type { LocaleContent } from "../types";
 export const en: LocaleContent = {
   siteSettings: {
     firmName: "SO Legal",
-    heroLabel: "Law firm",
-    heroTitle: "Clear legal advice for business and private clients",
-    heroLead:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    heroTitle: "Clarity. Integrity. Commitment.",
+    heroPlaces: "Riga / Latvia · English / Latviešu / Русский",
     heroCta: "Contact us",
+    heroTeamCta: "Our team",
+    heroMoreCta: "Learn more",
+    heroImage: {
+      src: `${import.meta.env.BASE_URL}images/riga.jpg`,
+      alt: "Riga skyline across the Daugava",
+    },
     aboutLabel: "About",
     aboutTitle: "A small firm with deep expertise",
     aboutBody: [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
     ],
+    whyTitle: "Why clients choose us",
+    why: [
+      {
+        title: "Partner-led",
+        text: "Every matter is led by a partner from the first call to the result.",
+      },
+      {
+        title: "Three languages",
+        text: "We advise in English, Latvian and Russian, in writing and in person.",
+      },
+      {
+        title: "Clear fees",
+        text: "You get an estimate before work starts and no surprises on the invoice.",
+      },
+      {
+        title: "Local knowledge",
+        text: "We know the Latvian courts, registers and authorities from daily practice.",
+      },
+    ],
+    bandImage: {
+      src: `${import.meta.env.BASE_URL}images/columns.jpg`,
+      alt: "White classical columns",
+    },
     metaTitle: "SO Legal — law firm",
     metaDescription:
       "Clear legal advice for business and private clients. Meet the SO Legal team and get in touch.",
@@ -71,6 +98,7 @@ export const en: LocaleContent = {
   contactInfo: {
     email: "info@example.com",
     phone: "+371 2000 0000",
+    office: "Riga, Latvia",
   },
   partners: [],
 };

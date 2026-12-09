@@ -28,9 +28,10 @@ function renderAt(path: string) {
       children: [
         {
           index: true,
-          Component: NavProbe,
+          Component: Home,
+          loader: stubLoader(homeLoader),
         },
-        { path: "b", Component: Home, loader: stubLoader(homeLoader) },
+        { path: "probe", Component: NavProbe },
       ],
     },
   ]);
@@ -39,15 +40,15 @@ function renderAt(path: string) {
 
 describe(":lang route", () => {
   it("provides the locale dictionary to useT()", async () => {
-    renderAt("/lv/");
+    renderAt("/lv/probe");
     expect(await screen.findByText("lv: Par mums")).toBeInTheDocument();
   });
 
   it("renders localized content through the content layer", async () => {
-    renderAt("/ru/b");
+    renderAt("/ru/");
     expect(
       await screen.findByRole("heading", {
-        name: "Понятные юридические консультации для бизнеса и частных лиц",
+        name: "Ясность. Честность. Ответственность.",
       }),
     ).toBeInTheDocument();
   });

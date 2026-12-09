@@ -40,7 +40,7 @@ describe("pickLocale", () => {
 describe("localizedPath", () => {
   it("swaps the locale segment and keeps the rest", () => {
     expect(localizedPath("/en/", "lv")).toBe("/lv/");
-    expect(localizedPath("/en/b", "ru")).toBe("/ru/b");
+    expect(localizedPath("/en/page", "ru")).toBe("/ru/page");
     expect(localizedPath("/lv", "en")).toBe("/en");
   });
 });

@@ -7,17 +7,32 @@ export interface Image {
 
 export interface SiteSettings {
   firmName: string;
-  heroLabel: string;
   heroTitle: string;
-  heroLead: string;
+  /** The small line under the title: cities and languages. */
+  heroPlaces: string;
+  /** Button to Contact. */
   heroCta: string;
+  /** Button to Team. */
+  heroTeamCta: string;
+  /** Button to About. */
+  heroMoreCta: string;
+  heroImage: Image;
   aboutLabel: string;
   aboutTitle: string;
   aboutBody: string[];
+  whyTitle: string;
+  why: Reason[];
+  /** The full-width photo between "why us" and Team. */
+  bandImage: Image;
   /** Page title for search results and link previews; defaults to `firmName`. */
   metaTitle?: string;
-  /** Meta description; defaults to `heroLead`. */
-  metaDescription?: string;
+  metaDescription: string;
+}
+
+/** One reason in the "why us" band. */
+export interface Reason {
+  title: string;
+  text: string;
 }
 
 export interface Service {
@@ -37,6 +52,7 @@ export interface ContactInfo {
   email: string;
   /** Display string; the `tel:` link strips the spaces. */
   phone: string;
+  office: string;
 }
 
 export interface Partner {
