@@ -5,9 +5,9 @@ export const ru: LocaleContent = {
   siteSettings: {
     firmName: "SO Legal",
     heroTitle: "Ясность. Честность. Ответственность.",
-    heroPlaces: "Рига / Латвия · English / Latviešu / Русский",
+    heroPlaces: "Юридическая помощь компаниям и частным лицам в Латвии.",
     heroCta: "Связаться с нами",
-    heroMoreCta: "Подробнее",
+    heroMoreCta: "Наши услуги",
     heroImages: [
       {
         src: `${import.meta.env.BASE_URL}images/riga-a.webp`,
@@ -33,6 +33,11 @@ export const ru: LocaleContent = {
         position: "52% 50%",
       },
     ],
+    optionC: {
+      heroTitle: "Юридическая помощь компаниям и частным лицам в Латвии",
+      heroText:
+        "Договоры, споры, трудовое и миграционное право. На латышском, английском и русском.",
+    },
     whyTitle: "Почему клиенты выбирают нас",
     why: [
       {
@@ -72,32 +77,32 @@ export const ru: LocaleContent = {
     {
       title: "Корпоративное право",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+        "Регистрация компаний, передача долей и соглашения между участниками.",
     },
     {
       title: "Договоры",
       description:
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+        "Подготовка и проверка договоров, согласование условий и оценка обязательств.",
     },
     {
       title: "Споры и судебные процессы",
       description:
-        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
+        "Оценка перспектив спора, переговоры о мировом соглашении и представительство в суде.",
     },
     {
       title: "Трудовое право",
       description:
-        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit.",
+        "Консультации для работников и работодателей по трудовым договорам, спорам и увольнениям.",
     },
     {
       title: "Миграционное право",
       description:
-        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+        "Помощь в вопросах вида на жительство, трудоустройства и воссоединения семьи.",
     },
     {
       title: "Защита данных",
       description:
-        "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur.",
+        "Проверка порядка обработки персональных данных и подготовка ответов на запросы граждан.",
     },
   ],
   contactInfo: {

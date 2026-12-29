@@ -5,9 +5,9 @@ export const en: LocaleContent = {
   siteSettings: {
     firmName: "SO Legal",
     heroTitle: "Clarity. Integrity. Commitment.",
-    heroPlaces: "Riga / Latvia · English / Latviešu / Русский",
+    heroPlaces: "Legal advice for businesses and individuals in Latvia.",
     heroCta: "Contact us",
-    heroMoreCta: "Learn more",
+    heroMoreCta: "Our services",
     heroImages: [
       {
         src: `${import.meta.env.BASE_URL}images/riga-a.webp`,
@@ -33,6 +33,11 @@ export const en: LocaleContent = {
         position: "52% 50%",
       },
     ],
+    optionC: {
+      heroTitle: "Legal advice for businesses and individuals in Latvia",
+      heroText:
+        "Contracts, disputes, employment and immigration. In Latvian, English and Russian.",
+    },
     whyTitle: "Why clients choose us",
     why: [
       {
@@ -72,32 +77,32 @@ export const en: LocaleContent = {
     {
       title: "Corporate law",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+        "Start a company, change its ownership or agree on how shareholders make decisions.",
     },
     {
       title: "Contracts",
       description:
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+        "Draft and review agreements, negotiate terms and understand your obligations.",
     },
     {
       title: "Disputes and litigation",
       description:
-        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
+        "Assess your options in a dispute, negotiate a settlement or prepare for court.",
     },
     {
       title: "Employment law",
       description:
-        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit.",
+        "Advice for employers and employees on contracts, workplace disputes and dismissal.",
     },
     {
       title: "Immigration law",
       description:
-        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+        "Guidance on residence permits, employment in Latvia and family reunification.",
     },
     {
       title: "Data protection",
       description:
-        "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur.",
+        "Review how your business handles personal data and responds to privacy requests.",
     },
   ],
   contactInfo: {

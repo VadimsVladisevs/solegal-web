@@ -5,9 +5,9 @@ export const lv: LocaleContent = {
   siteSettings: {
     firmName: "SO Legal",
     heroTitle: "Skaidrība. Godīgums. Atbildība.",
-    heroPlaces: "Rīga / Latvija · English / Latviešu / Русский",
+    heroPlaces: "Juridiskā palīdzība uzņēmumiem un privātpersonām Latvijā.",
     heroCta: "Sazināties",
-    heroMoreCta: "Uzzināt vairāk",
+    heroMoreCta: "Mūsu pakalpojumi",
     heroImages: [
       {
         src: `${import.meta.env.BASE_URL}images/riga-a.webp`,
@@ -33,6 +33,11 @@ export const lv: LocaleContent = {
         position: "52% 50%",
       },
     ],
+    optionC: {
+      heroTitle: "Juridiskā palīdzība uzņēmumiem un privātpersonām Latvijā",
+      heroText:
+        "Līgumi, strīdi, darba un migrācijas tiesības. Latviešu, angļu un krievu valodā.",
+    },
     whyTitle: "Kāpēc klienti izvēlas mūs",
     why: [
       {
@@ -72,32 +77,32 @@ export const lv: LocaleContent = {
     {
       title: "Komerctiesības",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+        "Uzņēmumu dibināšana, kapitāldaļu atsavināšana un dalībnieku vienošanās.",
     },
     {
       title: "Līgumi",
       description:
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+        "Līgumu sagatavošana un pārbaude, pārrunas par noteikumiem un saistību izvērtēšana.",
     },
     {
       title: "Strīdi un tiesvedība",
       description:
-        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
+        "Strīda risinājumu izvērtēšana, izlīguma sarunas un pārstāvība tiesā.",
     },
     {
       title: "Darba tiesības",
       description:
-        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit.",
+        "Konsultācijas darba devējiem un darbiniekiem par darba līgumiem, strīdiem un darba attiecību izbeigšanu.",
     },
     {
       title: "Migrācijas tiesības",
       description:
-        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+        "Palīdzība uzturēšanās atļauju, nodarbinātības un ģimenes apvienošanas jautājumos.",
     },
     {
       title: "Datu aizsardzība",
       description:
-        "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur.",
+        "Personas datu apstrādes izvērtēšana un atbildes uz datu subjektu pieprasījumiem.",
     },
   ],
   contactInfo: {

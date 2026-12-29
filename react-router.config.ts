@@ -12,6 +12,7 @@ export default {
     "/manifest.webmanifest",
     ...locales.flatMap((locale) => [
       `/${locale}/`,
+      `/${locale}/option-c/`,
       `/${locale}/privacy/`,
       `/${locale}/cookies/`,
     ]),

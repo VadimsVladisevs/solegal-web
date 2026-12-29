@@ -12,6 +12,7 @@ export const en = {
     label: "Contact",
     title: "Get in touch",
     office: "Office",
+    map: "Open in maps",
   },
   footer: {
     rights: "All rights reserved.",
@@ -21,6 +22,11 @@ export const en = {
     privacy: "Privacy policy",
     cookies: "Cookies",
     preparing: "This text is being prepared.",
+  },
+  designSwitcher: {
+    label: "Design options",
+    current: "Current design",
+    optionC: "Option C",
   },
   photoSwitcher: {
     label: "Photo options",

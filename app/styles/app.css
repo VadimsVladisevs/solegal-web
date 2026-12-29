@@ -22,6 +22,9 @@
   /* Display serif: the tagline, section titles and names. */
   --font-serif: "EB Garamond Variable", Georgia, "Times New Roman", serif;
 
+  /* Display serif of design option C (plan 23). */
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+
   /* Fluid sizes grow linearly from 320px to 1200px viewports. */
   --text-*: initial;
   --text-label: 0.75rem;
@@ -41,6 +44,9 @@
   --text-serif-h2: clamp(2rem, 1.6364rem + 1.8182vw, 3rem);
   --text-serif-h2--line-height: 1.12;
 
+  --text-headline: clamp(2.125rem, 1.6rem + 2.3vw, 3.5rem);
+  --text-headline--line-height: 1.1;
+
   --tracking-label: 0.2em;
   --tracking-wide: 0.26em;
   --tracking-nav: 0.14em;
@@ -54,6 +60,7 @@
   --container-page: 75rem;
   --spacing-header: 5rem;
   --spacing-photo-switcher: 4.5rem;
+  --spacing-design-switcher: 3.5rem;
 
   --animate-slow-zoom: slow-zoom 24s ease-out both;
   --animate-wheel: wheel 1.8s infinite;

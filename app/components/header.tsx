@@ -41,10 +41,10 @@ export function Header({ firmName, homeHref = "" }: HeaderProps) {
             points="1025,0 1600,0 1600,50 1065,50"
             className="fill-brand-strong"
           />
-          <polygon points="0,0 380,0 300,50 0,50" className="fill-brand" />
+          <polygon points="0,0 380,0 300,50 0,50" className="fill-brand/60" />
           <polygon
             points="1220,0 1600,0 1600,50 1300,50"
-            className="fill-brand"
+            className="fill-brand/60"
           />
         </g>
         <polygon
@@ -59,11 +59,11 @@ export function Header({ firmName, homeHref = "" }: HeaderProps) {
 
       <a
         href={`${homeHref}#top`}
-        className={`absolute top-0 left-4 flex w-30 justify-center pt-3 transition-[height] duration-300 sm:left-1/2 sm:w-[min(20rem,44vw)] sm:-translate-x-1/2 ${solid ? "h-header" : "h-27 bg-surface [clip-path:polygon(0_0,100%_0,100%_78%,50%_100%,0_78%)] sm:h-30 sm:[clip-path:polygon(0_0,100%_0,100%_60%,50%_100%,0_60%)]"}`}
+        className={`absolute top-0 left-4 flex w-30 justify-center pt-3 transition-[height] duration-300 sm:left-1/2 sm:w-[min(20rem,44vw)] sm:-translate-x-1/2 ${solid ? "h-header" : "h-27 bg-surface [clip-path:polygon(0_0,100%_0,100%_78%,50%_100%,0_78%)] sm:h-26 sm:[clip-path:polygon(0_0,100%_0,100%_75%,50%_100%,0_75%)]"}`}
       >
         <Logo
           title={firmName}
-          className={`h-fit w-16 text-ink ${solid ? "" : "sm:w-18"}`}
+          className={`h-fit w-16 text-ink ${solid ? "" : "sm:w-20"}`}
         />
       </a>
     </header>

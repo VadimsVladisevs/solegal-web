@@ -47,7 +47,7 @@ export function LanguageSwitcher({
               hrefLang={locale}
               title={localeNames[locale]}
               aria-current={locale === current ? "page" : undefined}
-              className={`inline-flex min-h-11 min-w-11 items-center justify-center text-nav tracking-nav uppercase ${linkColors(locale === current, onBrand)}`}
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center text-small tracking-nav uppercase ${linkColors(locale === current, onBrand)}`}
             >
               {locale}
             </Link>

@@ -13,6 +13,7 @@ export const ru: Dictionary = {
     label: "Контакты",
     title: "Свяжитесь с нами",
     office: "Офис",
+    map: "Открыть на карте",
   },
   footer: {
     rights: "Все права защищены.",
@@ -22,6 +23,11 @@ export const ru: Dictionary = {
     privacy: "Политика конфиденциальности",
     cookies: "Файлы cookie",
     preparing: "Текст готовится.",
+  },
+  designSwitcher: {
+    label: "Варианты дизайна",
+    current: "Текущий дизайн",
+    optionC: "Вариант C",
   },
   photoSwitcher: {
     label: "Варианты фотографий",

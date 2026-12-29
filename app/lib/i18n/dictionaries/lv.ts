@@ -13,6 +13,7 @@ export const lv: Dictionary = {
     label: "Kontakti",
     title: "Sazinieties ar mums",
     office: "Birojs",
+    map: "Atvērt kartē",
   },
   footer: {
     rights: "Visas tiesības aizsargātas.",
@@ -22,6 +23,11 @@ export const lv: Dictionary = {
     privacy: "Privātuma politika",
     cookies: "Sīkdatnes",
     preparing: "Teksts tiek gatavots.",
+  },
+  designSwitcher: {
+    label: "Dizaina varianti",
+    current: "Pašreizējais dizains",
+    optionC: "Variants C",
   },
   photoSwitcher: {
     label: "Fotogrāfiju varianti",

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { useLocale, useT } from "~/lib/i18n/use-t";
 import Home, { loader as homeLoader } from "./home";
@@ -53,22 +53,10 @@ describe(":lang route", () => {
     ).toBeInTheDocument();
   });
 
-  it("switches the photos and the hero photo's credit", async () => {
+  it("shows the preview credit without photo controls", async () => {
     renderAt("/en/");
-    const riga = await screen.findByRole("group", { name: "Riga" });
-    const credit = () => screen.queryByRole("link", { name: /^Photo: / });
-    expect(screen.getByRole("img", { name: /Old Town roofs/ })).toBeVisible();
-    expect(credit()).toBeInTheDocument();
-
-    fireEvent.click(within(riga).getByRole("button", { name: "C" }));
-    expect(screen.getByRole("img", { name: /in summer/ })).toBeVisible();
-    expect(credit()).not.toBeInTheDocument();
-    // The other photo keeps its own choice.
-    expect(screen.getByRole("img", { name: /marble/ })).toBeVisible();
-
-    const columns = screen.getByRole("group", { name: "Columns" });
-    fireEvent.click(within(columns).getByRole("button", { name: "B" }));
-    expect(screen.getByRole("img", { name: /portico/ })).toBeVisible();
+    expect(await screen.findByRole("link", { name: /^Photo: / })).toBeVisible();
+    expect(screen.queryByRole("group", { name: "Riga" })).toBeNull();
   });
 
   it("responds 404 to an unknown locale", async () => {
