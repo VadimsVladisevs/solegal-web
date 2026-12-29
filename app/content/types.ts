@@ -24,8 +24,8 @@ export interface SiteSettings {
   heroMoreCta: string;
   /** Options for the customer to compare; one remains after their choice. */
   heroImages: Photo[];
-  /** Hero texts of design option C (plan 23). */
-  optionC: { heroTitle: string; heroText: string };
+  /** Hero texts of design option D (plan 23). */
+  optionD: { heroTitle: string; heroText: string };
   whyTitle: string;
   why: Reason[];
   /** Options for the full-width photo between "why us" and Contact. */

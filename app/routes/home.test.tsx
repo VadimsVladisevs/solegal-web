@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { useLocale, useT } from "~/lib/i18n/use-t";
 import Home, { loader as homeLoader } from "./home";
@@ -48,17 +48,50 @@ describe(":lang route", () => {
     renderAt("/ru/");
     expect(
       await screen.findByRole("heading", {
-        name: "Юридическая помощь компаниям и частным лицам в Латвии",
+        name: "Ясность. Честность. Ответственность.",
       }),
     ).toBeInTheDocument();
   });
 
-  it("shows the credit of both photos without photo controls", async () => {
+  it("switches the photos and the hero photo's credit", async () => {
     renderAt("/en/");
+    const riga = await screen.findByRole("group", { name: "Riga" });
+    const credit = () => screen.queryByRole("link", { name: /^Photo: / });
+    expect(screen.getByRole("img", { name: /from the Daugava/ })).toBeVisible();
+    expect(credit()).toBeInTheDocument();
+
+    fireEvent.click(within(riga).getByRole("button", { name: "C" }));
+    expect(screen.getByRole("img", { name: /in summer/ })).toBeVisible();
+    expect(credit()).not.toBeInTheDocument();
+    // The other photo keeps its own choice.
+    expect(screen.getByRole("img", { name: /marble/ })).toBeVisible();
+
+    const columns = screen.getByRole("group", { name: "Columns" });
+    fireEvent.click(within(columns).getByRole("button", { name: "B" }));
+    expect(screen.getByRole("img", { name: /portico/ })).toBeVisible();
+  });
+
+  it("shows option D, and a photo button returns to the classic design", async () => {
+    renderAt("/en/");
+    const design = await screen.findByRole("group", { name: "Design" });
+    const optionD = within(design).getByRole("button", { name: "D" });
+    fireEvent.click(optionD);
+    expect(optionD).toHaveAttribute("aria-pressed", "true");
     expect(
-      await screen.findAllByRole("link", { name: /^Photo \d: / }),
-    ).toHaveLength(2);
-    expect(screen.queryByRole("group", { name: "Riga" })).toBeNull();
+      screen.getByRole("heading", { level: 1, name: /^Legal advice/ }),
+    ).toBeVisible();
+    // Both of its photos need a credit.
+    expect(screen.getAllByRole("link", { name: /^Photo \d: / })).toHaveLength(
+      2,
+    );
+
+    const riga = screen.getByRole("group", { name: "Riga" });
+    fireEvent.click(within(riga).getByRole("button", { name: "A" }));
+    expect(optionD).toHaveAttribute("aria-pressed", "false");
+    expect(
+      screen.getByRole("heading", { level: 1, name: /^Clarity/ }),
+    ).toBeVisible();
+    expect(screen.getByRole("img", { name: /Old Town roofs/ })).toBeVisible();
   });
 
   it("responds 404 to an unknown locale", async () => {

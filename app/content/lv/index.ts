@@ -33,7 +33,7 @@ export const lv: LocaleContent = {
         position: "52% 50%",
       },
     ],
-    optionC: {
+    optionD: {
       heroTitle: "Juridiskā palīdzība uzņēmumiem un privātpersonām Latvijā",
       heroText:
         "Līgumi, strīdi, darba un migrācijas tiesības. Latviešu, angļu un krievu valodā.",

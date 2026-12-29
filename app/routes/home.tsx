@@ -1,6 +1,10 @@
-import { type ShouldRevalidateFunctionArgs } from "react-router";
-import { DesignSwitcher } from "~/components/design-switcher";
-import { OptionCPage } from "~/components/option-c-page";
+import {
+  type ShouldRevalidateFunctionArgs,
+  useOutletContext,
+} from "react-router";
+import { HomePage } from "~/components/home-page";
+import { OptionDPage } from "~/components/option-d-page";
+import { PhotoSwitcher, type PickedOptions } from "~/components/photo-switcher";
 import { content } from "~/lib/content";
 import { isLocale } from "~/lib/i18n/config";
 import type { Route } from "./+types/home";
@@ -28,15 +32,29 @@ export function shouldRevalidate({
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { heroImages } = loaderData.siteSettings;
+  const [picked, setPicked] =
+    useOutletContext<[PickedOptions, (picked: PickedOptions) => void]>();
+  const { heroImages, bandImages } = loaderData.siteSettings;
   return (
     <>
-      <OptionCPage
-        {...loaderData}
-        heroImage={heroImages[1]!}
-        bandImage={heroImages[0]!}
+      {picked.optionD ? (
+        <OptionDPage
+          {...loaderData}
+          heroImage={heroImages[1]!}
+          bandImage={heroImages[0]!}
+        />
+      ) : (
+        <HomePage
+          {...loaderData}
+          heroImage={heroImages[picked.hero]!}
+          bandImage={bandImages[picked.band]!}
+        />
+      )}
+      <PhotoSwitcher
+        counts={{ hero: heroImages.length, band: bandImages.length }}
+        picked={picked}
+        onPick={setPicked}
       />
-      <DesignSwitcher current="new" />
     </>
   );
 }

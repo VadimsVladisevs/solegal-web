@@ -24,15 +24,11 @@ export const lv: Dictionary = {
     cookies: "Sīkdatnes",
     preparing: "Teksts tiek gatavots.",
   },
-  designSwitcher: {
-    label: "Dizaina varianti",
-    new: "Jaunais dizains",
-    previous: "Iepriekšējais dizains",
-  },
   photoSwitcher: {
-    label: "Fotogrāfiju varianti",
+    label: "Foto un dizaina varianti",
     hero: "Rīga",
     band: "Kolonnas",
+    design: "Dizains",
   },
   notFound: {
     label: "Kļūda 404",

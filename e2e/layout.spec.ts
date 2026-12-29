@@ -1,13 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const heroTitleLv = "Juridiskā palīdzība uzņēmumiem un privātpersonām Latvijā";
+const heroTitleLv = "Skaidrība. Godīgums. Atbildība.";
 
 // The last one is the 404 page.
 const pages = [
-  "en/previous/",
-  "lv/previous/",
-  "ru/previous/",
   "en/",
   "lv/",
   "ru/",
@@ -77,8 +74,8 @@ test.describe("on mobile", () => {
   test("touch targets outside Contact are at least 44px", async ({ page }) => {
     await page.goto("./en/");
     const targets = page.locator("header a, footer a");
-    // Logo + 3 languages, 2 legal pages + 3 languages + 2 credits.
-    expect(await targets.count()).toBe(11);
+    // Logo + 3 languages, 2 legal pages + 3 languages + credit.
+    expect(await targets.count()).toBe(10);
     for (const target of await targets.all()) {
       const box = await target.boundingBox();
       const name = (await target.textContent()) ?? "";
@@ -90,8 +87,7 @@ test.describe("on mobile", () => {
   test("contact links are at least 44px", async ({ page }) => {
     await page.goto("./en/");
     const targets = page.locator("#contact a");
-    // 2 emails, 2 phones and the map.
-    expect(await targets.count()).toBe(5);
+    expect(await targets.count()).toBe(4);
     for (const target of await targets.all()) {
       const box = await target.boundingBox();
       const name = (await target.textContent()) ?? "";
@@ -120,37 +116,51 @@ test("the photo choice survives a language change and a legal page", async ({
   page,
 }) => {
   await page.goto("./en/");
-
-  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-b/);
+  await page
+    .getByRole("group", { name: "Riga" })
+    .getByRole("button", { name: "C" })
+    .click();
+  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-c/);
   await page.locator("header").getByRole("link", { name: "lv" }).click();
   await expect(page.locator("h1")).toHaveText(heroTitleLv);
-  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-b/);
+  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-c/);
 
   await page.getByRole("link", { name: "Privātuma politika" }).click();
   await expect(page.locator("h1")).toHaveText("Privātuma politika");
   await page.goBack();
-  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-b/);
+  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-c/);
 });
 
-test("the customer can switch designs, and the language keeps the choice", async ({
-  page,
-}) => {
-  await page.goto("./en/");
-  await expect(page.locator("footer a[href*='commons']")).toHaveCount(2);
-  await page
-    .getByRole("navigation", { name: "Design options" })
-    .getByRole("link", { name: "Previous design" })
-    .click();
-  await expect(page).toHaveURL(/\/en\/previous\/$/);
-  await expect(page.locator("#services article")).toHaveCount(6);
+test.describe("option D", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
 
-  await page.locator("header").getByRole("link", { name: "lv" }).click();
-  await expect(page).toHaveURL(/\/lv\/previous\/$/);
-  await expect(page.locator("h1")).toHaveText(
-    "Skaidrība. Godīgums. Atbildība.",
-  );
-
-  await page.getByRole("link", { name: "Jaunais dizains" }).click();
-  await expect(page).toHaveURL(/\/lv\/$/);
-  await expect(page.locator("h1")).toHaveText(heroTitleLv);
+  test("fits 320px, passes axe and survives a language change", async ({
+    page,
+  }) => {
+    await page.goto("./en/");
+    await page.getByRole("button", { name: "D", exact: true }).click();
+    for (const [locale, title] of [
+      ["en", "Legal advice for businesses and individuals in Latvia"],
+      ["lv", "Juridiskā palīdzība uzņēmumiem un privātpersonām Latvijā"],
+      ["ru", "Юридическая помощь компаниям и частным лицам в Латвии"],
+    ] as const) {
+      await page
+        .locator("header")
+        .getByRole("link", { name: locale, exact: true })
+        .click();
+      await expect(page.locator("h1")).toHaveText(title);
+      await expect(page.locator("#services li")).toHaveCount(6);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+      ).toBeLessThanOrEqual(0);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(
+        violations
+          .filter((v) => v.impact === "serious" || v.impact === "critical")
+          .map((v) => v.id),
+      ).toEqual([]);
+    }
+  });
 });

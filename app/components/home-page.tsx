@@ -57,7 +57,7 @@ export function HomePage({
     <>
       <section
         id="top"
-        className="relative grid min-h-[min(calc(100svh-var(--spacing-design-switcher)),54rem)] place-items-end overflow-hidden bg-brand-strong text-center text-on-brand"
+        className="relative grid min-h-[min(calc(100svh-var(--spacing-photo-switcher)),54rem)] place-items-end overflow-hidden bg-brand-strong text-center text-on-brand"
       >
         <img
           src={heroImage.src}

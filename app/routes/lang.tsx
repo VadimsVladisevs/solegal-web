@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Outlet, data, useHref, useMatch } from "react-router";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
+import type { PickedOptions } from "~/components/photo-switcher";
 import { SkipLink } from "~/components/skip-link";
 import { content } from "~/lib/content";
 import { isLocale } from "~/lib/i18n/config";
@@ -33,9 +35,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     locale,
     dictionary,
     firmName: siteSettings.firmName,
-    heroCredit: siteSettings.heroImages[1]?.credit,
-    // The new design also shows this photo, in its band (plan 23).
-    bandCredit: siteSettings.heroImages[0]?.credit,
+    heroCredits: siteSettings.heroImages.map((image) => image.credit),
     seo,
   };
 }
@@ -52,18 +52,25 @@ export function meta({ loaderData }: Route.MetaArgs) {
 }
 
 export default function LangLayout({ loaderData }: Route.ComponentProps) {
-  const { locale, firmName, heroCredit, bandCredit } = loaderData;
+  const { locale, firmName, heroCredits } = loaderData;
   const homeHref = useHref(`/${locale}/`);
-  const isNew = useMatch("/:lang") !== null;
-  const isPrevious = useMatch("/:lang/previous") !== null;
-  const isHome = isNew || isPrevious;
-  const credits = isNew ? [heroCredit, bandCredit] : [heroCredit];
+  const isHome = useMatch("/:lang") !== null;
+  // Kept here so the choice survives a language change or a legal page.
+  const [picked, setPicked] = useState<PickedOptions>({
+    hero: 1,
+    band: 0,
+    optionD: false,
+  });
+  // Option D shows Riga B in the hero and Riga A in the band.
+  const credits = picked.optionD
+    ? [heroCredits[1], heroCredits[0]]
+    : [heroCredits[picked.hero]];
   return (
     <I18nContext value={loaderData}>
       <SkipLink />
       <Header firmName={firmName} homeHref={isHome ? undefined : homeHref} />
       <main id="main" tabIndex={-1} className="focus:outline-none">
-        <Outlet />
+        <Outlet context={[picked, setPicked]} />
       </main>
       <Footer
         firmName={firmName}
