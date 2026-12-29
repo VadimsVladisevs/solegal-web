@@ -26,8 +26,8 @@ export const lv: Dictionary = {
   },
   designSwitcher: {
     label: "Dizaina varianti",
-    current: "Pašreizējais dizains",
-    optionC: "Variants C",
+    new: "Jaunais dizains",
+    previous: "Iepriekšējais dizains",
   },
   photoSwitcher: {
     label: "Fotogrāfiju varianti",

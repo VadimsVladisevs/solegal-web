@@ -26,8 +26,8 @@ export const ru: Dictionary = {
   },
   designSwitcher: {
     label: "Варианты дизайна",
-    current: "Текущий дизайн",
-    optionC: "Вариант C",
+    new: "Новый дизайн",
+    previous: "Предыдущий дизайн",
   },
   photoSwitcher: {
     label: "Варианты фотографий",

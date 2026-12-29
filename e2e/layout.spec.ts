@@ -1,13 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const heroTitleLv = "Skaidrība. Godīgums. Atbildība.";
+const heroTitleLv = "Juridiskā palīdzība uzņēmumiem un privātpersonām Latvijā";
 
 // The last one is the 404 page.
 const pages = [
-  "en/option-c/",
-  "lv/option-c/",
-  "ru/option-c/",
+  "en/previous/",
+  "lv/previous/",
+  "ru/previous/",
   "en/",
   "lv/",
   "ru/",
@@ -77,8 +77,8 @@ test.describe("on mobile", () => {
   test("touch targets outside Contact are at least 44px", async ({ page }) => {
     await page.goto("./en/");
     const targets = page.locator("header a, footer a");
-    // Logo + 3 languages, 2 legal pages + 3 languages + credit.
-    expect(await targets.count()).toBe(10);
+    // Logo + 3 languages, 2 legal pages + 3 languages + 2 credits.
+    expect(await targets.count()).toBe(11);
     for (const target of await targets.all()) {
       const box = await target.boundingBox();
       const name = (await target.textContent()) ?? "";
@@ -90,7 +90,8 @@ test.describe("on mobile", () => {
   test("contact links are at least 44px", async ({ page }) => {
     await page.goto("./en/");
     const targets = page.locator("#contact a");
-    expect(await targets.count()).toBe(4);
+    // 2 emails, 2 phones and the map.
+    expect(await targets.count()).toBe(5);
     for (const target of await targets.all()) {
       const box = await target.boundingBox();
       const name = (await target.textContent()) ?? "";
@@ -135,21 +136,21 @@ test("the customer can switch designs, and the language keeps the choice", async
   page,
 }) => {
   await page.goto("./en/");
+  await expect(page.locator("footer a[href*='commons']")).toHaveCount(2);
   await page
     .getByRole("navigation", { name: "Design options" })
-    .getByRole("link", { name: "Option C" })
+    .getByRole("link", { name: "Previous design" })
     .click();
-  await expect(page).toHaveURL(/\/en\/option-c\/$/);
-  await expect(page.locator("#services li")).toHaveCount(6);
-  await expect(page.locator("footer a[href*='commons']")).toHaveCount(2);
+  await expect(page).toHaveURL(/\/en\/previous\/$/);
+  await expect(page.locator("#services article")).toHaveCount(6);
 
   await page.locator("header").getByRole("link", { name: "lv" }).click();
-  await expect(page).toHaveURL(/\/lv\/option-c\/$/);
+  await expect(page).toHaveURL(/\/lv\/previous\/$/);
   await expect(page.locator("h1")).toHaveText(
-    "Juridiskā palīdzība uzņēmumiem un privātpersonām Latvijā",
+    "Skaidrība. Godīgums. Atbildība.",
   );
 
-  await page.getByRole("link", { name: "Pašreizējais dizains" }).click();
+  await page.getByRole("link", { name: "Jaunais dizains" }).click();
   await expect(page).toHaveURL(/\/lv\/$/);
   await expect(page.locator("h1")).toHaveText(heroTitleLv);
 });

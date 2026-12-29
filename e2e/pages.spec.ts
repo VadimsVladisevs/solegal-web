@@ -8,7 +8,7 @@ for (const locale of locales) {
     for (const id of ["top", "services", "contact"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
-    await expect(page.locator("#services article")).toHaveCount(6);
+    await expect(page.locator("#services li")).toHaveCount(6);
     await expect(page.locator("#contact a[href^='mailto:']")).toHaveCount(2);
     await expect(page.locator("#contact a[href^='tel:']")).toHaveCount(2);
   });

@@ -48,14 +48,16 @@ describe(":lang route", () => {
     renderAt("/ru/");
     expect(
       await screen.findByRole("heading", {
-        name: "Ясность. Честность. Ответственность.",
+        name: "Юридическая помощь компаниям и частным лицам в Латвии",
       }),
     ).toBeInTheDocument();
   });
 
-  it("shows the preview credit without photo controls", async () => {
+  it("shows the credit of both photos without photo controls", async () => {
     renderAt("/en/");
-    expect(await screen.findByRole("link", { name: /^Photo: / })).toBeVisible();
+    expect(
+      await screen.findAllByRole("link", { name: /^Photo \d: / }),
+    ).toHaveLength(2);
     expect(screen.queryByRole("group", { name: "Riga" })).toBeNull();
   });
 

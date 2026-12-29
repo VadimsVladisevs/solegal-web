@@ -1,6 +1,6 @@
 import { type ShouldRevalidateFunctionArgs } from "react-router";
 import { DesignSwitcher } from "~/components/design-switcher";
-import { HomePage } from "~/components/home-page";
+import { OptionCPage } from "~/components/option-c-page";
 import { content } from "~/lib/content";
 import { isLocale } from "~/lib/i18n/config";
 import type { Route } from "./+types/home";
@@ -28,15 +28,15 @@ export function shouldRevalidate({
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { heroImages, bandImages } = loaderData.siteSettings;
+  const { heroImages } = loaderData.siteSettings;
   return (
     <>
-      <HomePage
+      <OptionCPage
         {...loaderData}
         heroImage={heroImages[1]!}
-        bandImage={bandImages[0]!}
+        bandImage={heroImages[0]!}
       />
-      <DesignSwitcher current="d" />
+      <DesignSwitcher current="new" />
     </>
   );
 }

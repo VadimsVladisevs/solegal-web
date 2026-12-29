@@ -34,7 +34,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     dictionary,
     firmName: siteSettings.firmName,
     heroCredit: siteSettings.heroImages[1]?.credit,
-    // Option C also shows this photo, in its band (plan 23).
+    // The new design also shows this photo, in its band (plan 23).
     bandCredit: siteSettings.heroImages[0]?.credit,
     seo,
   };
@@ -54,9 +54,10 @@ export function meta({ loaderData }: Route.MetaArgs) {
 export default function LangLayout({ loaderData }: Route.ComponentProps) {
   const { locale, firmName, heroCredit, bandCredit } = loaderData;
   const homeHref = useHref(`/${locale}/`);
-  const isOptionC = useMatch("/:lang/option-c") !== null;
-  const isHome = useMatch("/:lang") !== null || isOptionC;
-  const credits = isOptionC ? [heroCredit, bandCredit] : [heroCredit];
+  const isNew = useMatch("/:lang") !== null;
+  const isPrevious = useMatch("/:lang/previous") !== null;
+  const isHome = isNew || isPrevious;
+  const credits = isNew ? [heroCredit, bandCredit] : [heroCredit];
   return (
     <I18nContext value={loaderData}>
       <SkipLink />

@@ -1,9 +1,9 @@
 import { type ShouldRevalidateFunctionArgs } from "react-router";
 import { DesignSwitcher } from "~/components/design-switcher";
-import { OptionCPage } from "~/components/option-c-page";
+import { HomePage } from "~/components/home-page";
 import { content } from "~/lib/content";
 import { isLocale } from "~/lib/i18n/config";
-import type { Route } from "./+types/option-c";
+import type { Route } from "./+types/previous";
 
 // Temporary, while the customer compares designs (plan 23). The loader repeats
 // home.tsx, because one of the two files goes after the choice.
@@ -26,16 +26,16 @@ export function shouldRevalidate({
   return defaultShouldRevalidate || currentParams.lang !== nextParams.lang;
 }
 
-export default function OptionC({ loaderData }: Route.ComponentProps) {
-  const { heroImages } = loaderData.siteSettings;
+export default function Previous({ loaderData }: Route.ComponentProps) {
+  const { heroImages, bandImages } = loaderData.siteSettings;
   return (
     <>
-      <OptionCPage
+      <HomePage
         {...loaderData}
         heroImage={heroImages[1]!}
-        bandImage={heroImages[0]!}
+        bandImage={bandImages[0]!}
       />
-      <DesignSwitcher current="c" />
+      <DesignSwitcher current="previous" />
     </>
   );
 }

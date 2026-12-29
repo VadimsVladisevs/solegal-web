@@ -2,19 +2,19 @@ import { Link } from "react-router";
 import { useLocale, useT } from "~/lib/i18n/use-t";
 
 interface DesignSwitcherProps {
-  current: "d" | "c";
+  current: "new" | "previous";
 }
 
 /**
- * Temporary: lets the customer compare the current design with option C on the
- * demo. Remove it with the losing design once they have chosen (plan 23).
+ * Temporary: lets the customer compare the new design (option C) with the
+ * previous one on the demo. Remove it with the losing design once they have chosen (plan 23).
  */
 export function DesignSwitcher({ current }: DesignSwitcherProps) {
   const t = useT().designSwitcher;
   const locale = useLocale();
   const options = [
-    { id: "d", label: t.current, to: `/${locale}/` },
-    { id: "c", label: t.optionC, to: `/${locale}/option-c/` },
+    { id: "new", label: t.new, to: `/${locale}/` },
+    { id: "previous", label: t.previous, to: `/${locale}/previous/` },
   ];
   return (
     <nav

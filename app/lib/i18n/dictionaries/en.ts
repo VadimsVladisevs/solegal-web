@@ -25,8 +25,8 @@ export const en = {
   },
   designSwitcher: {
     label: "Design options",
-    current: "Current design",
-    optionC: "Option C",
+    new: "New design",
+    previous: "Previous design",
   },
   photoSwitcher: {
     label: "Photo options",
