@@ -1,9 +1,6 @@
-import {
-  type ShouldRevalidateFunctionArgs,
-  useOutletContext,
-} from "react-router";
+import { type ShouldRevalidateFunctionArgs } from "react-router";
+import { DesignSwitcher } from "~/components/design-switcher";
 import { HomePage } from "~/components/home-page";
-import { PhotoSwitcher, type PickedPhotos } from "~/components/photo-switcher";
 import { content } from "~/lib/content";
 import { isLocale } from "~/lib/i18n/config";
 import type { Route } from "./+types/home";
@@ -31,21 +28,15 @@ export function shouldRevalidate({
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const [picked, setPicked] =
-    useOutletContext<[PickedPhotos, (picked: PickedPhotos) => void]>();
   const { heroImages, bandImages } = loaderData.siteSettings;
   return (
     <>
       <HomePage
         {...loaderData}
-        heroImage={heroImages[picked.hero]!}
-        bandImage={bandImages[picked.band]!}
+        heroImage={heroImages[1]!}
+        bandImage={bandImages[0]!}
       />
-      <PhotoSwitcher
-        counts={{ hero: heroImages.length, band: bandImages.length }}
-        picked={picked}
-        onPick={setPicked}
-      />
+      <DesignSwitcher current="d" />
     </>
   );
 }

@@ -1,8 +1,6 @@
-import { useState } from "react";
 import { Outlet, data, useHref, useMatch } from "react-router";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
-import type { PickedPhotos } from "~/components/photo-switcher";
 import { SkipLink } from "~/components/skip-link";
 import { content } from "~/lib/content";
 import { isLocale } from "~/lib/i18n/config";
@@ -35,7 +33,9 @@ export async function loader({ params }: Route.LoaderArgs) {
     locale,
     dictionary,
     firmName: siteSettings.firmName,
-    heroCredits: siteSettings.heroImages.map((image) => image.credit),
+    heroCredit: siteSettings.heroImages[1]?.credit,
+    // Option C also shows this photo, in its band (plan 23).
+    bandCredit: siteSettings.heroImages[0]?.credit,
     seo,
   };
 }
@@ -52,19 +52,22 @@ export function meta({ loaderData }: Route.MetaArgs) {
 }
 
 export default function LangLayout({ loaderData }: Route.ComponentProps) {
-  const { locale, firmName, heroCredits } = loaderData;
+  const { locale, firmName, heroCredit, bandCredit } = loaderData;
   const homeHref = useHref(`/${locale}/`);
-  const isHome = useMatch("/:lang") !== null;
-  // Kept here so the choice survives a language change or a legal page.
-  const [picked, setPicked] = useState<PickedPhotos>({ hero: 0, band: 0 });
+  const isOptionC = useMatch("/:lang/option-c") !== null;
+  const isHome = useMatch("/:lang") !== null || isOptionC;
+  const credits = isOptionC ? [heroCredit, bandCredit] : [heroCredit];
   return (
     <I18nContext value={loaderData}>
       <SkipLink />
       <Header firmName={firmName} homeHref={isHome ? undefined : homeHref} />
       <main id="main" tabIndex={-1} className="focus:outline-none">
-        <Outlet context={[picked, setPicked]} />
+        <Outlet />
       </main>
-      <Footer firmName={firmName} photoCredit={heroCredits[picked.hero]} />
+      <Footer
+        firmName={firmName}
+        photoCredits={credits.filter((credit) => credit !== undefined)}
+      />
     </I18nContext>
   );
 }

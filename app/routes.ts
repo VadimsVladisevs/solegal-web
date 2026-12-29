@@ -7,6 +7,7 @@ export default [
   route("manifest.webmanifest", "routes/manifest.ts"),
   route(":lang", "routes/lang.tsx", [
     index("routes/home.tsx"),
+    route("option-c", "routes/option-c.tsx"),
     route("privacy", "routes/privacy.tsx"),
     route("cookies", "routes/cookies.tsx"),
   ]),
