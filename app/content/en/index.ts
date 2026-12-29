@@ -33,7 +33,7 @@ export const en: LocaleContent = {
         position: "52% 50%",
       },
     ],
-    optionC: {
+    optionD: {
       heroTitle: "Legal advice for businesses and individuals in Latvia",
       heroText:
         "Contracts, disputes, employment and immigration. In Latvian, English and Russian.",

@@ -24,15 +24,11 @@ export const ru: Dictionary = {
     cookies: "Файлы cookie",
     preparing: "Текст готовится.",
   },
-  designSwitcher: {
-    label: "Варианты дизайна",
-    current: "Текущий дизайн",
-    optionC: "Вариант C",
-  },
   photoSwitcher: {
-    label: "Варианты фотографий",
+    label: "Варианты фотографий и дизайна",
     hero: "Рига",
     band: "Колонны",
+    design: "Дизайн",
   },
   notFound: {
     label: "Ошибка 404",

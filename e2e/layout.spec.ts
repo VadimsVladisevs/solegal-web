@@ -5,9 +5,6 @@ const heroTitleLv = "Skaidrība. Godīgums. Atbildība.";
 
 // The last one is the 404 page.
 const pages = [
-  "en/option-c/",
-  "lv/option-c/",
-  "ru/option-c/",
   "en/",
   "lv/",
   "ru/",
@@ -119,37 +116,51 @@ test("the photo choice survives a language change and a legal page", async ({
   page,
 }) => {
   await page.goto("./en/");
-
-  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-b/);
+  await page
+    .getByRole("group", { name: "Riga" })
+    .getByRole("button", { name: "C" })
+    .click();
+  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-c/);
   await page.locator("header").getByRole("link", { name: "lv" }).click();
   await expect(page.locator("h1")).toHaveText(heroTitleLv);
-  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-b/);
+  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-c/);
 
   await page.getByRole("link", { name: "Privātuma politika" }).click();
   await expect(page.locator("h1")).toHaveText("Privātuma politika");
   await page.goBack();
-  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-b/);
+  await expect(page.locator("#top img")).toHaveAttribute("src", /riga-c/);
 });
 
-test("the customer can switch designs, and the language keeps the choice", async ({
-  page,
-}) => {
-  await page.goto("./en/");
-  await page
-    .getByRole("navigation", { name: "Design options" })
-    .getByRole("link", { name: "Option C" })
-    .click();
-  await expect(page).toHaveURL(/\/en\/option-c\/$/);
-  await expect(page.locator("#services li")).toHaveCount(6);
-  await expect(page.locator("footer a[href*='commons']")).toHaveCount(2);
+test.describe("option D", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
 
-  await page.locator("header").getByRole("link", { name: "lv" }).click();
-  await expect(page).toHaveURL(/\/lv\/option-c\/$/);
-  await expect(page.locator("h1")).toHaveText(
-    "Juridiskā palīdzība uzņēmumiem un privātpersonām Latvijā",
-  );
-
-  await page.getByRole("link", { name: "Pašreizējais dizains" }).click();
-  await expect(page).toHaveURL(/\/lv\/$/);
-  await expect(page.locator("h1")).toHaveText(heroTitleLv);
+  test("fits 320px, passes axe and survives a language change", async ({
+    page,
+  }) => {
+    await page.goto("./en/");
+    await page.getByRole("button", { name: "D", exact: true }).click();
+    for (const [locale, title] of [
+      ["en", "Legal advice for businesses and individuals in Latvia"],
+      ["lv", "Juridiskā palīdzība uzņēmumiem un privātpersonām Latvijā"],
+      ["ru", "Юридическая помощь компаниям и частным лицам в Латвии"],
+    ] as const) {
+      await page
+        .locator("header")
+        .getByRole("link", { name: locale, exact: true })
+        .click();
+      await expect(page.locator("h1")).toHaveText(title);
+      await expect(page.locator("#services li")).toHaveCount(6);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+      ).toBeLessThanOrEqual(0);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(
+        violations
+          .filter((v) => v.impact === "serious" || v.impact === "critical")
+          .map((v) => v.id),
+      ).toEqual([]);
+    }
+  });
 });

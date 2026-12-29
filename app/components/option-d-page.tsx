@@ -8,7 +8,7 @@ import type {
 import { useT } from "~/lib/i18n/use-t";
 import { Container } from "./container";
 
-interface OptionCPageProps {
+interface OptionDPageProps {
   siteSettings: SiteSettings;
   services: Service[];
   contactInfo: ContactInfo;
@@ -17,16 +17,16 @@ interface OptionCPageProps {
 }
 
 /**
- * Design option C (plan 23): a plain headline, left-aligned sections, services
+ * Design option D (plan 23): a plain headline, left-aligned sections, services
  * as a ruled list, a slanted photo band and contacts on green.
  */
-export function OptionCPage({
+export function OptionDPage({
   siteSettings,
   services,
   contactInfo,
   heroImage,
   bandImage,
-}: OptionCPageProps) {
+}: OptionDPageProps) {
   const t = useT();
 
   return (
@@ -35,7 +35,7 @@ export function OptionCPage({
           fades to dark behind it. The headline never covers the skyline. */}
       <section
         id="top"
-        className="relative overflow-hidden bg-brand-strong pt-header text-on-brand sm:grid sm:min-h-[clamp(40rem,calc(100svh-var(--spacing-design-switcher)),54rem)] sm:items-end sm:bg-ink sm:pt-0"
+        className="relative overflow-hidden bg-brand-strong pt-header text-on-brand sm:grid sm:min-h-[clamp(40rem,calc(100svh-var(--spacing-photo-switcher)),54rem)] sm:items-end sm:bg-ink sm:pt-0"
       >
         <div className="relative h-[clamp(15rem,40svh,22rem)] overflow-hidden sm:absolute sm:inset-x-0 sm:top-0 sm:h-[84%] sm:mask-b-from-70% sm:mask-b-to-100%">
           <img
@@ -48,10 +48,10 @@ export function OptionCPage({
         <div className="relative w-full sm:bg-linear-to-b sm:from-ink/0 sm:via-ink/60 sm:via-[4rem] sm:to-ink/0">
           <Container className="flex flex-col items-start gap-4 pt-8 pb-10 sm:pt-16 sm:pb-16">
             <h1 className="max-w-[34ch] font-display text-headline font-light text-balance">
-              {siteSettings.optionC.heroTitle}
+              {siteSettings.optionD.heroTitle}
             </h1>
             <p className="max-w-xl text-body text-balance md:text-lead">
-              {siteSettings.optionC.heroText}
+              {siteSettings.optionD.heroText}
             </p>
             <div className="mt-4 flex w-full flex-wrap gap-3">
               <a

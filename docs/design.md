@@ -27,7 +27,7 @@ A **one-page scrolling site** per locale (`en`, `lv`, `ru`). The hero buttons sc
 
 **Photo switcher (temporary):** a bar at the bottom of the home page (`photo-switcher.tsx`) that switches the hero and band photo options. It goes when the customer has chosen (step 19).
 
-**Design option C (temporary):** `/{lang}/option-c/` (`option-c-page.tsx`) shows a second design next to the current one, and a bar at the bottom of both pages (`design-switcher.tsx`) switches between them. See [step 23](plans/23-design-option-c.md).
+**Design option D (temporary):** button D in the same bar shows a second design (`option-d-page.tsx`) instead of the one described above. See [step 23](plans/23-design-option-d.md).
 
 **Legal pages:** `/{lang}/privacy/` and `/{lang}/cookies/`: serif H1 and a "text is being prepared" line until step 20, `noindex`, white header.
 

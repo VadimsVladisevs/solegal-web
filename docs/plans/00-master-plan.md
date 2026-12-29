@@ -39,7 +39,7 @@ Legend: 📝 Draft (needs discussion) · 🔵 Ready · 🟡 In progress · ✅ D
 | 11 | [Final design variant: keep only D](11-final-design-variant.md) | ✅ Done | 05 | M5 |
 | 19 | [Implement the approved design](19-design-d-implementation.md) | 🟡 In progress · photo choice open | 11, 18 | M5 |
 | 22 | [UI refinement](22-ui-refinement.md) | 🟡 In progress | 11 | M5 |
-| 23 | [Design option C](23-design-option-c.md) | 🟡 In progress · customer chooses | 22 | M5 |
+| 23 | [Design option D](23-design-option-d.md) | 🟡 In progress · customer chooses | 22 | M5 |
 | 20 | [Content and legal texts](20-content-legal.md) | 📝 Draft | 18 | M5 |
 | 09 | [Cloudflare hosting](09-cloudflare-pages.md) | 📝 Draft | 11, 15, 17 | M5 |
 | 10 | [Sanity CMS](10-sanity-cms.md) | 📝 Draft | 09, 19 | M6 |

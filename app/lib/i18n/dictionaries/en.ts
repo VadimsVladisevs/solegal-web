@@ -23,15 +23,11 @@ export const en = {
     cookies: "Cookies",
     preparing: "This text is being prepared.",
   },
-  designSwitcher: {
-    label: "Design options",
-    current: "Current design",
-    optionC: "Option C",
-  },
   photoSwitcher: {
-    label: "Photo options",
+    label: "Photo and design options",
     hero: "Riga",
     band: "Columns",
+    design: "Design",
   },
   notFound: {
     label: "Error 404",
